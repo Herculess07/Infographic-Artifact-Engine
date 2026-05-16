@@ -1,0 +1,112 @@
+---
+description: Rules for building the CosmicQ Artifact Engine
+alwaysApply: true
+---
+
+# CosmicQ Artifact Engine Rules
+
+This is an independent Python FastAPI service for generating artifacts.
+
+First artifact type: infographics.
+
+The project must be built step by step and must later fit into the main CosmicQ project through clean API boundaries.
+
+## Core Direction
+
+Build a standalone service:
+
+User prompt
+→ API
+→ Job
+→ Planner
+→ InfographicSpec
+→ Renderer
+→ Critic
+→ Storage
+→ Status/result
+
+## Important
+
+Do not couple this with old CosmicQ Python code.
+
+Old CosmicQ code is only context.
+
+Avoid adding old components:
+
+- MasterAgent
+- ClassifierAgent
+- ReAct loop
+- ToolBridge
+- chat_stream
+- Go proxy
+- old job stores
+
+## Current Build Mode
+
+Learning-first, manual-first, stable-first.
+
+Prefer simple working code over complex agent code.
+
+## Tech Stack
+
+- Python 3.12+
+- FastAPI
+- Pydantic
+- uv
+- JSON storage first
+- Later SQLite/Postgres
+- Later Playwright
+- Later Matplotlib
+- Later AI image generation
+
+## Main Models
+
+Use these concepts:
+
+- ArtifactJob
+- InfographicSpec
+- ArtifactEvent
+- ArtifactRenderResult
+
+## Job Statuses
+
+Use clear statuses:
+
+- PENDING
+- PLANNING
+- GENERATING
+- REVIEWING
+- COMPLETED
+- FAILED
+
+## Coding Style
+
+- Typed Python
+- Pydantic models for contracts
+- Small files
+- Clear service layer
+- No random global state
+- No unnecessary abstractions
+- No premature production infra
+
+## When generating code
+
+Always include:
+
+- file path
+- code
+- run command
+- test command
+- simple explanation
+
+Do not generate huge multi-step implementations unless asked.
+
+## Current First Target
+
+Create a working FastAPI app with:
+
+```txt
+GET /health
+````
+
+Then build artifact models.
