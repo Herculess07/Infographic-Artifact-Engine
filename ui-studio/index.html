@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infographic Studio - CosmicQ</title>
+  <style>
+    :root {
+      --bg:#f6f8fb; --surface:#ffffff; --surface2:#f1f4f8; --surface3:#e8edf3;
+      --border:#d8e0ea; --primary:#256d63; --primary-strong:#1f5a52;
+      --accent:#b25f27; --danger:#b42318; --text:#17212b; --text-sub:#64748b;
+      --ok:#14755d; --radius:8px; --shadow:0 18px 48px rgba(26,38,52,.08);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{height:100%}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+         background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+    button,textarea{font:inherit}
+
+    nav{min-height:64px;padding:12px clamp(16px,3vw,32px);display:flex;align-items:center;gap:12px;
+        border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;
+        background:rgba(255,255,255,.94);backdrop-filter:blur(14px)}
+    .logo{width:36px;height:36px;border-radius:var(--radius);background:#17212b;color:#fff;
+          display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:.4px}
+    nav h1{font-size:16px;font-weight:760;letter-spacing:0}
+    .status-wrap{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-sub);min-width:0}
+    #api-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--danger);transition:background .3s;flex:0 0 auto}
+    .dot.on{background:var(--ok)}
+
+    .main{display:grid;grid-template-columns:minmax(312px,392px) minmax(0,1fr);
+          flex:1;min-height:0;height:calc(100vh - 64px);overflow:hidden}
+
+    /* Left panel */
+    .left{background:var(--surface);padding:20px;border-right:1px solid var(--border);min-width:0;
+           display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+    label{display:block;font-size:11px;font-weight:760;color:#475569;
+           text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+    textarea{width:100%;background:var(--surface2);border:1px solid var(--border);
+              border-radius:var(--radius);color:var(--text);font-family:inherit;
+              font-size:14px;line-height:1.6;padding:13px 14px;resize:vertical;
+              min-height:128px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+    textarea:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(37,109,99,.12)}
+    textarea::placeholder{color:var(--text-sub)}
+
+    .pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .pill{min-height:38px;padding:9px 10px;border-radius:var(--radius);background:#fff;
+           border:1px solid var(--border);color:#344054;font-size:12px;font-weight:680;
+           cursor:pointer;transition:all .18s;text-align:left;line-height:1.2;white-space:normal}
+    .pill:hover{border-color:var(--primary);color:var(--primary);background:#eef7f4}
+
+    #btn-gen{width:100%;min-height:46px;padding:13px 14px;background:var(--primary);
+              color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:760;
+              cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+              transition:background .2s,transform .1s,box-shadow .2s;box-shadow:0 10px 22px rgba(37,109,99,.18)}
+    #btn-gen:hover:not(:disabled){background:var(--primary-strong);transform:translateY(-1px)}
+    #btn-gen:disabled{opacity:.5;cursor:not-allowed;transform:none}
+    .spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;
+           border-radius:50%;animation:spin .7s linear infinite;display:none}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+           padding:14px;display:none;box-shadow:0 1px 0 rgba(16,24,40,.02)}
+    .card-title{font-size:11px;font-weight:760;color:var(--accent);
+                 text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px}
+    .row{display:flex;justify-content:space-between;padding:5px 0;
+          border-bottom:1px solid var(--surface3);font-size:12px;gap:12px}
+    .row:last-child{border-bottom:none}
+    .rk{color:var(--text-sub)} .rv{font-weight:600;text-align:right;max-width:170px;word-break:break-word}
+
+    /* quality */
+    .q-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .q-num{font-size:26px;font-weight:820}
+    .badge{padding:3px 8px;border-radius:999px;font-size:10px;font-weight:760;text-transform:uppercase;letter-spacing:.8px}
+    .pass{background:#e7f6ef;color:var(--ok);border:1px solid #a8dec8}
+    .fail{background:#fff1f0;color:var(--danger);border:1px solid #f4b2aa}
+    .bar-t{width:100%;height:6px;border-radius:999px;background:var(--surface3);overflow:hidden}
+    .bar-f{height:100%;border-radius:100px;transition:width .8s}
+    .q-dims{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:11px;color:var(--text-sub)}
+    .q-dims span{color:var(--text);font-weight:600}
+
+    /* section editor */
+    #section-card{display:none}
+    .section-list{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto}
+    .sec-btn{padding:8px 10px;background:var(--surface2);border:1px solid var(--border);
+              border-radius:8px;color:var(--text-sub);font-size:12px;font-weight:600;
+              cursor:pointer;text-align:left;transition:all .2s}
+    .sec-btn:hover{border-color:var(--primary);color:var(--primary);background:#fff}
+    .sec-btn.active{border-color:var(--primary);color:var(--primary);background:#eef7f4}
+    #patch-area{display:none;margin-top:10px}
+    #patch-text{width:100%;background:var(--surface2);border:1px solid var(--border);
+                 border-radius:9px;color:var(--text);font-family:inherit;font-size:13px;
+                 padding:9px 12px;resize:vertical;min-height:70px;outline:none}
+    #patch-text:focus{border-color:var(--primary)}
+    #btn-patch{margin-top:8px;width:100%;padding:10px;background:#17212b;color:#fff;
+                border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;
+                transition:background .2s}
+    #btn-patch:hover:not(:disabled){background:#2b3642}
+    #btn-patch:disabled{opacity:.5;cursor:not-allowed}
+
+    #err{background:#fff1f0;border:1px solid #f4b2aa;border-radius:var(--radius);
+          padding:10px 14px;font-size:12px;color:var(--danger);display:none}
+
+    /* Right panel */
+    .right{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+    .pbar{min-height:52px;padding:10px 18px;border-bottom:1px solid var(--border);
+           display:flex;align-items:center;gap:10px;background:#fff;min-width:0}
+    .pbar span{font-size:12px;color:var(--text-sub)}
+    #jid{font-size:11px;color:var(--text-sub);font-family:monospace}
+    .btn-sm{padding:7px 12px;border-radius:var(--radius);border:1px solid var(--border);
+             background:#fff;color:var(--text);font-size:11px;font-weight:760;
+             cursor:pointer;transition:all .2s;margin-left:auto}
+    .btn-sm:hover{border-color:var(--primary);color:var(--primary);background:#eef7f4}
+    .btn-sm:disabled{opacity:.4;cursor:not-allowed}
+
+    .pwrap{flex:1;min-height:0;overflow:hidden;position:relative;background:#edf2f6;padding:16px}
+    #iframe{width:100%;height:100%;border:1px solid var(--border);border-radius:var(--radius);
+            background:#fff;display:none;box-shadow:var(--shadow)}
+    .empty{position:absolute;inset:16px;display:flex;flex-direction:column;
+            align-items:center;justify-content:center;gap:14px;color:var(--text-sub);
+            border:1px dashed #c6d0dc;border-radius:var(--radius);background:rgba(255,255,255,.52)}
+    .empty-mark{width:76px;height:54px;border:1px solid #cbd5e1;border-radius:var(--radius);
+                display:grid;grid-template-columns:1.1fr 1fr 1.3fr;align-items:end;gap:6px;padding:9px;background:#fff}
+    .empty-mark i{display:block;border-radius:5px;background:#cbd5e1}
+    .empty-mark i:nth-child(1){height:50%}
+    .empty-mark i:nth-child(2){height:82%;background:#8db8af}
+    .empty-mark i:nth-child(3){height:64%;background:#d3a075}
+    .empty p{font-size:14px;text-align:center;padding:0 16px}
+
+    #overlay{position:absolute;inset:16px;background:rgba(255,255,255,.9);
+               display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+    .bspin{width:48px;height:48px;border:4px solid var(--surface3);border-top-color:var(--primary);
+            border-radius:50%;animation:spin .8s linear infinite}
+    #lmsg{font-size:14px;font-weight:760} #lsub{font-size:12px;color:var(--text-sub);text-align:center}
+
+    /* renderer badge */
+    #renderer-badge{display:none;padding:4px 9px;border-radius:999px;font-size:10px;
+                     font-weight:760;text-transform:uppercase;letter-spacing:.6px;margin-left:4px;white-space:nowrap}
+    .rb-llm{background:#edf4ff;color:#235a99;border:1px solid #bfd7f6}
+    .rb-static{background:#fff5e7;color:#9a5318;border:1px solid #efc58d}
+
+    @media (max-width: 960px) {
+      body{overflow:auto}
+      nav{flex-wrap:wrap;align-items:flex-start}
+      .status-wrap{width:100%;margin-left:0;padding-top:9px;border-top:1px solid var(--surface3);justify-content:space-between}
+      .main{display:flex;flex-direction:column;height:auto;min-height:calc(100vh - 64px);overflow:visible}
+      .left{width:100%;min-width:0;border-right:0;border-bottom:1px solid var(--border);overflow:visible}
+      .right{min-height:72vh;overflow:visible}
+      .pwrap{min-height:62vh;overflow:visible}
+      #iframe{min-height:62vh}
+      #jid{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    }
+
+    @media (max-width: 560px) {
+      nav{padding:12px}
+      nav h1{font-size:15px}
+      .logo{width:34px;height:34px}
+      .main,.left,.right,.pbar,.pwrap{width:100%;max-width:100vw}
+      .status-wrap{width:auto;margin-left:auto;padding-top:0;border-top:0;justify-content:flex-end}
+      #api-txt,#renderer-badge{display:none !important}
+      .left{padding:14px;gap:14px}
+      textarea{width:calc(100vw - 28px);min-height:140px;font-size:15px;max-width:100%;min-width:0}
+      .pills{grid-template-columns:1fr}
+      .pills,#btn-gen,.card,#err{width:calc(100vw - 28px);max-width:100%}
+      .pill{width:100%;min-height:36px;max-width:100%;min-width:0}
+      #btn-gen{position:sticky;bottom:10px;z-index:20}
+      .pbar{padding:10px 12px;gap:8px;flex-wrap:wrap}
+      .btn-sm{margin-left:0}
+      .pwrap{padding:10px;min-height:66vh}
+      .empty,#overlay{inset:10px}
+      #iframe{min-height:66vh}
+      .q-dims{grid-template-columns:1fr}
+    }
+
+    @media (max-width: 360px) {
+      .pills{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" aria-hidden="true">CQ</div>
+  <h1>Infographic Studio</h1>
+  <div class="status-wrap">
+    <div class="dot" id="dot"></div>
+    <span id="api-txt">checking...</span>
+    <span id="renderer-badge"></span>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- Left -->
+  <aside class="left">
+
+    <div>
+      <label for="prompt">Describe your infographic</label>
+      <textarea id="prompt" placeholder="e.g. Photosynthesis for Class 7 Biology"></textarea>
+    </div>
+
+    <div>
+      <label>Quick prompts</label>
+      <div class="pills">
+        <button type="button" class="pill" data-p="Flowchart of the digestive system for Class 7 Biology">Digestive Flow</button>
+        <button type="button" class="pill" data-p="Timeline of Indian Independence Movement for Class 10 History">Independence Timeline</button>
+        <button type="button" class="pill" data-p="Compare Plant Cell vs Animal Cell for Class 9 Biology">Cell Comparison</button>
+        <button type="button" class="pill" data-p="Water cycle as a cycle diagram for Class 6 Science">Water Cycle</button>
+        <button type="button" class="pill" data-p="Pie chart of Earth atmosphere composition for Class 8">Atmosphere Chart</button>
+        <button type="button" class="pill" data-p="Concept map of Newton Laws of Motion for Class 9 Physics">Newton Laws</button>
+        <button type="button" class="pill" data-p="Labeled diagram of the human heart for Class 8 Biology">Human Heart</button>
+      </div>
+    </div>
+
+    <button type="button" id="btn-gen" onclick="generate()">
+      <div class="spin" id="spin"></div>
+      <span id="btn-lbl">Generate Infographic</span>
+    </button>
+
+    <div id="err" role="alert"></div>
+
+    <!-- Spec -->
+    <div class="card" id="spec-card">
+      <div class="card-title">Infographic Details</div>
+      <div id="spec-rows"></div>
+    </div>
+
+    <!-- Quality -->
+    <div class="card" id="q-card">
+      <div class="card-title">Quality Report</div>
+      <div class="q-row">
+        <div class="q-num" id="q-num">-</div>
+        <div class="badge" id="q-badge"></div>
+      </div>
+      <div class="bar-t"><div class="bar-f" id="bar-f"></div></div>
+      <div class="q-dims" id="q-dims"></div>
+    </div>
+
+    <!-- Section editor -->
+    <div class="card" id="section-card">
+      <div class="card-title">Edit Sections</div>
+      <div class="section-list" id="section-list"></div>
+      <div id="patch-area">
+        <textarea id="patch-text" placeholder="New text for this section..."></textarea>
+        <button type="button" id="btn-patch" onclick="patchSection()">Apply Patch</button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Right -->
+  <section class="right">
+    <div class="pbar">
+      <span>Preview</span>
+      <span id="jid">-</span>
+      <button type="button" class="btn-sm" onclick="openTab()" id="btn-open" disabled>Open</button>
+    </div>
+    <div class="pwrap">
+      <div class="empty" id="empty">
+        <div class="empty-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p>Your infographic will appear here</p>
+      </div>
+      <div id="overlay">
+        <div class="bspin"></div>
+        <div id="lmsg">Preparing layout</div>
+        <div id="lsub">Planning the structure</div>
+      </div>
+      <iframe id="iframe" title="Infographic preview"></iframe>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const API = 'http://localhost:8000';
+  let jobId = null;
+  let activeSec = null;
+  let stageT = null;
+
+  // Health
+  async function checkHealth() {
+    const dot = document.getElementById('dot');
+    const txt = document.getElementById('api-txt');
+    try {
+      const r = await fetch(`${API}/health`, { signal: AbortSignal.timeout(3000) });
+      if (!r.ok) throw new Error();
+      const d = await r.json();
+      dot.classList.toggle('on', d.llm_configured);
+      txt.textContent = d.llm_configured ? `online - ${d.llm_provider}` : 'model key missing';
+    } catch {
+      dot.classList.remove('on');
+      txt.textContent = 'offline - start server';
+    }
+  }
+  checkHealth();
+  setInterval(checkHealth, 10000);
+
+  // Prompt pills
+  document.querySelectorAll('.pill[data-p]').forEach(b =>
+    b.addEventListener('click', () => {
+      document.getElementById('prompt').value = b.dataset.p;
+      document.getElementById('prompt').focus();
+    })
+  );
+
+  // Loading stages
+  const STAGES = [
+    ['Preparing layout', 'Planning the structure'],
+    ['Building preview', 'Rendering the visual'],
+    ['Quality check',    'Reviewing the output'],
+    ['Finishing up',     'Almost ready'],
+  ];
+  function startStages() {
+    let i = 0;
+    setStage(0);
+    stageT = setInterval(() => { i = Math.min(i+1, STAGES.length-1); setStage(i); }, 2800);
+  }
+  function setStage(i) {
+    document.getElementById('lmsg').textContent = STAGES[i][0];
+    document.getElementById('lsub').textContent = STAGES[i][1];
+  }
+  function stopStages() { clearInterval(stageT); }
+
+  // Generate
+  async function generate() {
+    const prompt = document.getElementById('prompt').value.trim();
+    if (!prompt) { showErr('Enter a prompt first.'); return; }
+    setLoading(true);
+    hideErr();
+    reset();
+    try {
+      const res = await fetch(`${API}/v1/infographics`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt }),
+      });
+      if (!res.ok) {
+        const e = await res.json().catch(() => ({}));
+        throw new Error(e.detail || `Server error ${res.status}`);
+      }
+      const data = await res.json();
+      setLoading(false);
+      renderResults(data);
+    } catch(e) {
+      setLoading(false);
+      showErr(e.message || 'Network error - is the server running?');
+    }
+  }
+
+  // Render results
+  function renderResults(data) {
+    jobId = data.job_id;
+
+    // Spec card
+    const s = data.spec;
+    const rows = [
+      ['Type',        s.infographic_type],
+      ['Render path', s.render_path],
+      ['Palette',     s.visual_style?.color_palette],
+      ['Density',     s.visual_style?.density],
+      ['Class',       s.class_level || '-'],
+      ['Subject',     s.subject     || '-'],
+    ];
+    document.getElementById('spec-rows').innerHTML =
+      rows.map(([k,v]) =>
+        `<div class="row"><span class="rk">${k}</span><span class="rv">${v}</span></div>`
+      ).join('');
+    document.getElementById('spec-card').style.display = 'block';
+
+    // Quality card
+    const q = data.quality;
+    if (q) {
+      const pct = Math.round(q.score * 100);
+      document.getElementById('q-num').textContent = pct + '%';
+      const badge = document.getElementById('q-badge');
+      badge.textContent = q.passed ? 'PASSED' : (data.quality_flag ? 'FLAGGED' : 'FAILED');
+      badge.className = 'badge ' + (q.passed ? 'pass' : 'fail');
+      const fill = document.getElementById('bar-f');
+      fill.style.width = pct + '%';
+      fill.style.background = q.passed ? 'var(--ok)' : 'var(--danger)';
+      document.getElementById('q-dims').innerHTML = [
+        ['Content', q.content_score], ['Density', q.density_score],
+        ['Validity', q.validity_score], ['Font', q.font_score],
+      ].map(([k,v]) => `<div>${k}: <span>${Math.round((v||0)*100)}%</span></div>`).join('');
+      document.getElementById('q-card').style.display = 'block';
+    }
+
+    // Preview via HTTP (not file://)
+    if (data.output_path) {
+      document.getElementById('jid').textContent = data.job_id;
+      document.getElementById('empty').style.display = 'none';
+      const iframe = document.getElementById('iframe');
+      iframe.style.display = 'block';
+      iframe.src = `${API}/v1/infographics/${data.job_id}/preview`;
+      document.getElementById('btn-open').disabled = false;
+
+      // Load sections for editing
+      loadSections(data.job_id);
+
+      // Renderer badge
+      const badge = document.getElementById('renderer-badge');
+      const renderPath = String(s.render_path || 'renderer');
+      badge.textContent = renderPath.replace(/_/g, ' ');
+      badge.className = renderPath.includes('llm') ? 'rb-llm' : 'rb-static';
+      badge.style.display = 'inline-block';
+    } else {
+      showErr(`Type "${s.infographic_type}" generated but no output file found.`);
+    }
+  }
+
+  // Section editor
+  async function loadSections(jid) {
+    try {
+      // Fetch preview HTML and extract section IDs
+      const res = await fetch(`${API}/v1/infographics/${jid}/preview`);
+      const html = await res.text();
+      const matches = [...html.matchAll(/<!-- §([\w-]+)§ -->/g)];
+      const ids = [...new Set(matches.map(m => m[1]).filter(id => !id.startsWith('/')))];
+      if (!ids.length) return;
+
+      const list = document.getElementById('section-list');
+      list.innerHTML = ids.map(id =>
+        `<button type="button" class="sec-btn" data-id="${id}" onclick="selectSection('${id}')">${id}</button>`
+      ).join('');
+      document.getElementById('section-card').style.display = 'block';
+    } catch(e) {
+      console.warn('Could not load sections', e);
+    }
+  }
+
+  function selectSection(id) {
+    activeSec = id;
+    document.querySelectorAll('.sec-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.id === id);
+    });
+    document.getElementById('patch-text').value = '';
+    document.getElementById('patch-text').placeholder = `New text for "${id}"...`;
+    document.getElementById('patch-area').style.display = 'block';
+    document.getElementById('patch-text').focus();
+  }
+
+  async function patchSection() {
+    if (!activeSec || !jobId) return;
+    const text = document.getElementById('patch-text').value.trim();
+    if (!text) { showErr('Enter replacement text.'); return; }
+    const btn = document.getElementById('btn-patch');
+    btn.disabled = true;
+    btn.textContent = 'Patching...';
+    try {
+      const res = await fetch(`${API}/v1/infographics/${jobId}/sections/${activeSec}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ new_content: text }),
+      });
+      if (!res.ok) {
+        const e = await res.json().catch(() => ({}));
+        throw new Error(e.detail?.message || e.detail || `Error ${res.status}`);
+      }
+      // Refresh iframe
+      const iframe = document.getElementById('iframe');
+      iframe.src = '';
+      setTimeout(() => { iframe.src = `${API}/v1/infographics/${jobId}/preview`; }, 100);
+      document.getElementById('patch-text').value = '';
+      document.getElementById('patch-area').style.display = 'none';
+      activeSec = null;
+      document.querySelectorAll('.sec-btn').forEach(b => b.classList.remove('active'));
+    } catch(e) {
+      showErr(e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Apply Patch';
+    }
+  }
+
+  // Helpers
+  function setLoading(on) {
+    document.getElementById('btn-gen').disabled = on;
+    document.getElementById('spin').style.display = on ? 'block' : 'none';
+    document.getElementById('btn-lbl').textContent = on ? 'Generating...' : 'Generate Infographic';
+    document.getElementById('overlay').style.display = on ? 'flex' : 'none';
+    if (on) startStages(); else stopStages();
+  }
+
+  function reset() {
+    ['spec-card','q-card','section-card'].forEach(id =>
+      document.getElementById(id).style.display = 'none'
+    );
+    document.getElementById('iframe').style.display = 'none';
+    document.getElementById('iframe').src = '';
+    document.getElementById('empty').style.display = 'flex';
+    document.getElementById('btn-open').disabled = true;
+    document.getElementById('jid').textContent = '-';
+    document.getElementById('renderer-badge').style.display = 'none';
+    jobId = null; activeSec = null;
+  }
+
+  function showErr(msg) {
+    const b = document.getElementById('err');
+    b.textContent = 'Error: ' + msg;
+    b.style.display = 'block';
+  }
+  function hideErr() { document.getElementById('err').style.display = 'none'; }
+  function openTab() {
+    if (jobId) window.open(`${API}/v1/infographics/${jobId}/preview`, '_blank');
+  }
+
+  document.getElementById('prompt').addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') generate();
+  });
+</script>
+</body>
+</html>
