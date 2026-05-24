@@ -4,10 +4,8 @@ Primary path: ask the configured LLM provider for structured JSON.
 Fallback path: deterministic local planner so development works without keys.
 """
 
-import re
-from typing import Any
-
 import logging
+import re
 
 from pydantic import ValidationError
 
@@ -28,7 +26,17 @@ You are the Infographic Planner for a teacher artifact engine.
 
 Convert the teacher request into one JSON object for an InfographicSpec.
 Do not return markdown. Do not explain. Return JSON only.
+Return every key shown in the JSON shape.
 
+Planning rules:
+- You must decide title, topic, infographic_type, type_category, and render_path.
+- Use JSON null for optional context that is not present or safely inferable.
+- Do not invent subject, chapter, board, or medium when the request does not say it.
+- Keep title short and classroom-ready.
+- Make content_scaffold renderer-ready: include concrete key_nodes, key_facts, and sections.
+- Always set color_palette to "auto" unless the teacher explicitly asks for 
+  a specific color. The renderer generates subject-appropriate colors automatically.
+  
 Allowed enum values:
 - infographic_type: cycle_diagram, concept_map, labeled_diagram, flowchart, timeline,
   comparison_table, bar_chart, pie_chart
@@ -42,30 +50,53 @@ JSON shape:
   "class_level": "Class 7 or null",
   "subject": "subject or null",
   "chapter": "chapter or null",
+  "subject_family": "classify the subject into exactly one of:
+  life_sciences, physical_sciences, humanities, language_arts,
+  formal_sciences, earth_space, social_studies, technology, unknown",
   "infographic_type": "one allowed infographic_type",
   "type_category": "one allowed type_category",
   "render_path": "one allowed render_path",
   "visual_style": {
     "age_group": "target age group or null",
-    "color_palette": "short palette name",
-    "density": "low | medium | high",
+    "color_palette": "auto",
+    "density": "low or medium or high",
     "layout": "short layout name",
     "label_style": "short label style"
   },
   "content_scaffold": {
-    "key_nodes": ["important visual nodes"],
+    "key_nodes": ["important visual nodes or labels"],
     "relationships": "how nodes connect",
     "key_facts": ["important facts"],
-    "sections": ["major sections"]
+    "sections": ["major sections or column headers for comparison_table"],
+    "chart_data": {"Label": 42.0}
   },
   "prompt_template_id": "short template id or null",
   "additional_instructions": "extra renderer guidance or null"
 }
 
-Pick the render_path by artifact need:
-- image_gen for natural illustrated diagrams and labeled visuals
-- code_path for timelines, flowcharts, comparison tables, and structured layouts
-- chart_path for numeric/data charts
+Pick the render_path by infographic_type:
+- image_gen only for labeled_diagram, where the final artifact needs a real illustration
+- code_path for flowchart, timeline, comparison_table, cycle_diagram, and concept_map
+- chart_path for bar_chart and pie_chart
+
+Do not combine concept_map, cycle_diagram, flowchart, timeline, or comparison_table
+with image_gen. Those should stay as clean HTML/SVG layouts.
+
+Examples:
+  Biology, Botany, Zoology, EVS, Health Science → life_sciences
+  Physics, Chemistry, Earth Science             → physical_sciences
+  History, Civics, Economics, Philosophy        → humanities
+  English, Hindi, Gujarati, Tamil, Literature   → language_arts
+  Mathematics, Statistics, Computer Science     → formal_sciences
+  Geography, Geology, Astronomy, Environment    → earth_space
+  Sociology, Political Science, Psychology      → social_studies
+  ICT, Engineering, Technology                  → technology
+  Anything else or unknown                      → unknown
+
+This works for ALL curricula: CBSE, ICSE, US, Canada, IB, IGCSE, any state board.
+
+The renderer will consume this spec directly, so do not leave required planning
+decisions for Python code or the renderer to guess later.
 """.strip()
 
 
@@ -73,13 +104,14 @@ def create_infographic_spec(prompt: str) -> InfographicSpec:
     # LLM path is the real planner direction. Fallback is only for local dev/tests.
     try:
         provider = get_llm_provider()
-        
         payload = provider.generate_json(
             system_prompt=PLANNER_SYSTEM_PROMPT,
             user_prompt=prompt,
         )
-        return _spec_from_llm_payload(payload, prompt)
-    except (LLMProviderNotConfigured, LLMProviderError, ValidationError):
+        logging.info("[planner] LLM returned payload: %s", payload)
+        return _spec_from_llm_payload(payload)
+    except (LLMProviderNotConfigured, LLMProviderError, ValidationError) as exc:
+        logging.warning("[planner] LLM path failed (%s: %s) — using deterministic fallback.", type(exc).__name__, exc)
         return create_fallback_infographic_spec(prompt)
 
 
@@ -112,36 +144,10 @@ def create_fallback_infographic_spec(prompt: str) -> InfographicSpec:
     )
 
 
-def _spec_from_llm_payload(payload: dict[str, Any], prompt: str) -> InfographicSpec:
-    topic = str(payload.get("topic") or _extract_topic(prompt)).strip()
-    title = str(payload.get("title") or topic.title()).strip()
-
-    normalized = {
-        **payload,
-        "title": title,
-        "topic": topic,
-        "infographic_type": _normalize_enum_value(
-            payload.get("infographic_type"),
-            InfographicType.CONCEPT_MAP,
-        ),
-        "type_category": _normalize_enum_value(
-            payload.get("type_category"),
-            TypeCategory.CONCEPTUAL,
-        ),
-        "render_path": _normalize_enum_value(
-            payload.get("render_path"),
-            RenderPath.IMAGE_GEN,
-        ),
-        "visual_style": payload.get("visual_style") or {},
-        "content_scaffold": payload.get("content_scaffold") or {},
-    }
-    return InfographicSpec.model_validate(normalized)
-
-
-def _normalize_enum_value(value: Any, fallback: Any) -> str:
-    allowed = {item.value for item in type(fallback)}
-    raw = str(value or "").strip().lower()
-    return raw if raw in allowed else fallback.value
+def _spec_from_llm_payload(payload: dict) -> InfographicSpec:
+    # The AI path should own topic/type/path decisions. If required fields are
+    # missing or invalid, validation fails and the caller uses the fallback path.
+    return InfographicSpec.model_validate(payload)
 
 
 def _extract_class_level(prompt: str) -> str | None:
@@ -185,13 +191,17 @@ def _choose_infographic_type(prompt: str) -> InfographicType:
 def _choose_render_path(infographic_type: InfographicType) -> RenderPath:
     if infographic_type in {InfographicType.BAR_CHART, InfographicType.PIE_CHART}:
         return RenderPath.CHART_PATH
+    if infographic_type == InfographicType.LABELED_DIAGRAM:
+        return RenderPath.IMAGE_GEN
     if infographic_type in {
+        InfographicType.CYCLE_DIAGRAM,
+        InfographicType.CONCEPT_MAP,
         InfographicType.FLOWCHART,
         InfographicType.TIMELINE,
         InfographicType.COMPARISON_TABLE,
     }:
         return RenderPath.CODE_PATH
-    return RenderPath.IMAGE_GEN
+    return RenderPath.CODE_PATH
 
 
 def _choose_type_category(infographic_type: InfographicType) -> TypeCategory:

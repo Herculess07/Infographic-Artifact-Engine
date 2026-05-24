@@ -1,0 +1,54 @@
+"""Job persistence models.
+
+JobRecord is the on-disk representation of a completed pipeline run.
+It is stored in SQLite and returned by GET /v1/jobs/{job_id}.
+"""
+
+from __future__ import annotations
+
+from pydantic import BaseModel
+
+
+class JobRecord(BaseModel):
+    """One row in the jobs table."""
+
+    job_id: str
+    status: str
+    infographic_type: str | None = None
+    render_path: str | None = None
+    output_path: str | None = None
+    quality_score: float | None = None
+    quality_passed: bool | None = None
+    quality_flag: bool = False
+    # Full InfographicSpec serialised as JSON string — re-parse when needed.
+    spec_json: str | None = None
+    created_at: str  # ISO-8601 UTC timestamp
+
+    @classmethod
+    def from_row(cls, row: dict) -> "JobRecord":
+        """Build a JobRecord from a sqlite3.Row dict."""
+        return cls(
+            job_id=row["job_id"],
+            status=row["status"],
+            infographic_type=row.get("infographic_type"),
+            render_path=row.get("render_path"),
+            output_path=row.get("output_path"),
+            quality_score=row.get("quality_score"),
+            quality_passed=(
+                bool(row["quality_passed"])
+                if row.get("quality_passed") is not None
+                else None
+            ),
+            quality_flag=bool(row.get("quality_flag", 0)),
+            spec_json=row.get("spec_json"),
+            created_at=row["created_at"],
+        )
+
+
+class HealthResponse(BaseModel):
+    """Response shape for GET /health."""
+
+    status: str = "ok"
+    version: str
+    llm_provider: str
+    llm_configured: bool
