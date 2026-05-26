@@ -22,6 +22,13 @@ class JobRecord(BaseModel):
     quality_flag: bool = False
     # Full InfographicSpec serialised as JSON string — re-parse when needed.
     spec_json: str | None = None
+    # Draft review state for multi-step full mode jobs.
+    teacher_payload_json: str | None = None
+    content_plan_json: str | None = None
+    current_stage: str | None = None
+    stage_message: str | None = None
+    section_versions_json: str | None = None
+    feedback_events_json: str | None = None
     created_at: str  # ISO-8601 UTC timestamp
 
     @classmethod
@@ -41,6 +48,12 @@ class JobRecord(BaseModel):
             ),
             quality_flag=bool(row.get("quality_flag", 0)),
             spec_json=row.get("spec_json"),
+            teacher_payload_json=row.get("teacher_payload_json"),
+            content_plan_json=row.get("content_plan_json"),
+            current_stage=row.get("current_stage"),
+            stage_message=row.get("stage_message"),
+            section_versions_json=row.get("section_versions_json"),
+            feedback_events_json=row.get("feedback_events_json"),
             created_at=row["created_at"],
         )
 

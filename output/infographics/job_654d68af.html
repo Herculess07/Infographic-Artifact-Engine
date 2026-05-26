@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How AI Responds to a User Query</title>
+  <style>
+    :root {
+      --primary:      hsl(195,75%,38%);
+      --node-bg:      hsl(195,35%,95%);
+      --node-border:  hsl(195,65%,55%);
+      --bg:           hsl(195,20%,97%);
+      --title:        hsl(195,30%,15%);
+      --text:         hsl(195,15%,25%);
+      --fact-bg:      hsl(345,40%,96%);
+      --fact-border:  hsl(345,55%,60%);
+      --badge-shadow: hsla(195,50%,45%,0.30);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; padding: 40px 20px 60px; line-height: 1.5;
+    }
+    .wrap { max-width: 660px; margin: 0 auto; }
+
+    /* Header */
+    .header { text-align: center; margin-bottom: 44px; }
+    .type-badge {
+      display: inline-block; background: var(--primary); color: #fff;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 5px 14px; border-radius: 100px;
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      font-size: clamp(22px, 5vw, 34px); font-weight: 800;
+      color: var(--title); line-height: 1.2; margin-bottom: 8px;
+    }
+    .subtitle { font-size: 13px; color: var(--text); opacity: 0.6; font-weight: 500; }
+
+    /* Cycle Nodes via ForeignObject */
+    .cycle-node {
+      width: 100%; height: 100%;
+      background: var(--node-bg);
+      border: 2px solid var(--node-border);
+      border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 10px; text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      position: relative;
+    }
+    .node-num {
+      position: absolute; top: -8px; right: -8px;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px var(--badge-shadow);
+    }
+    .cycle-node p {
+      font-size: 13px; font-weight: 600; color: var(--title);
+      line-height: 1.25;
+      /* Truncate if too long to fit in circle */
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+    }
+
+    /* Key facts */
+    .facts { margin-top: 48px; }
+    .facts-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.6px;
+      text-transform: uppercase; color: var(--title); opacity: .5; margin-bottom: 14px;
+    }
+    .facts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+    .fact-card { background: var(--fact-bg); border: 1.5px solid var(--fact-border); border-radius: 12px; padding: 12px 16px; }
+    .fact-card p { font-size: 13px; font-weight: 500; color: var(--title); line-height: 1.45; }
+    
+    /* Footer */
+    .footer { margin-top: 52px; text-align: center; font-size: 11px; color: var(--text); opacity: .3; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <span class="type-badge">Cycle Diagram</span>
+      <h1>How AI Responds to a User Query</h1>
+      <p class="subtitle">Artificial Intelligence</p>
+    </header>
+    <section class="cycle-container" aria-label="Cycle diagram">
+      
+        <svg viewBox="0 0 500 500" width="100%" height="100%" style="max-width: 500px; margin: 0 auto; display: block;">
+            <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--node-border)" />
+                </marker>
+            </defs>
+            <path d="M 292.24050546644014,115.51578866637604 Q 336.02387002944835,131.59830056250524 358.6691790527101,160.4071040036908" fill="none" stroke="var(--node-border)" stroke-width="3" marker-end="url(#arrow)" opacity="0.6" />
+<path d="M 390.9551195677754,248.6152011982572 Q 389.1895455514508,295.2254248593737 368.78853064310533,325.664803420398" fill="none" stroke="var(--node-border)" stroke-width="3" marker-end="url(#arrow)" opacity="0.6" />
+<path d="M 294.87454931475054,383.6283586065668 Q 250.00000000000003,396.3525491562421 214.7461703583874,386.35631626219447" fill="none" stroke="var(--node-border)" stroke-width="3" marker-end="url(#arrow)" opacity="0.6" />
+<path d="M 136.77887713857368,333.9716662814606 Q 110.81045444854917,295.2254248593737 109.42340440477955,258.6080346103682" fill="none" stroke="var(--node-border)" stroke-width="3" marker-end="url(#arrow)" opacity="0.6" />
+<path d="M 135.15094851246025,168.26898524733937 Q 163.97612997055165,131.59830056250527 198.37271554101764,118.96374170334852" fill="none" stroke="var(--node-border)" stroke-width="3" marker-end="url(#arrow)" opacity="0.6" />
+<!-- §node-1§ --><foreignObject x="190.0" y="40.0" width="120" height="120" data-section-id="node-1" data-editable="true"><div xmlns="http://www.w3.org/1999/xhtml" class="cycle-node"><span class="node-num" aria-hidden="true">1</span><p>change text to Albert einstein</p></div></foreignObject><!-- §/node-1§ -->
+<!-- §node-2§ --><foreignObject x="332.658477444273" y="143.6474508437579" width="120" height="120" data-section-id="node-2" data-editable="true"><div xmlns="http://www.w3.org/1999/xhtml" class="cycle-node"><span class="node-num" aria-hidden="true">2</span><p>2. Tokenization: The AI breaks your question into smaller pieces called tokens, like words or characters, so it can begin processing the information.</p></div></foreignObject><!-- §/node-2§ -->
+<!-- §node-3§ --><foreignObject x="278.167787843871" y="311.3525491562421" width="120" height="120" data-section-id="node-3" data-editable="true"><div xmlns="http://www.w3.org/1999/xhtml" class="cycle-node"><span class="node-num" aria-hidden="true">3</span><p>3. Embedding &amp; Encoding</p></div></foreignObject><!-- §/node-3§ -->
+<!-- §node-4§ --><foreignObject x="101.83221215612906" y="311.3525491562421" width="120" height="120" data-section-id="node-4" data-editable="true"><div xmlns="http://www.w3.org/1999/xhtml" class="cycle-node"><span class="node-num" aria-hidden="true">4</span><p>4. Attention Mechanism</p></div></foreignObject><!-- §/node-4§ -->
+<!-- §node-5§ --><foreignObject x="47.341522555726954" y="143.6474508437579" width="120" height="120" data-section-id="node-5" data-editable="true"><div xmlns="http://www.w3.org/1999/xhtml" class="cycle-node"><span class="node-num" aria-hidden="true">5</span><p>5. Context Understanding</p></div></foreignObject><!-- §/node-5§ -->
+        </svg>
+        
+    </section>
+    <section class="facts" aria-label="Key facts"><p class="facts-title">Key Facts</p><div class="facts-grid"><div class="fact-card"><p>User types a question — this is the prompt or input</p></div><div class="fact-card"><p>Tokenization breaks the text into smaller units called tokens</p></div><div class="fact-card"><p>Embeddings convert tokens into numerical vectors the model understands</p></div><div class="fact-card"><p>Attention mechanism weighs which tokens are most relevant to each other</p></div><div class="fact-card"><p>The model builds context by analyzing the full sequence of tokens</p></div></div></section>
+    <footer class="footer">
+      <span>CosmicQ Artifact Engine</span>
+      <span aria-hidden="true">·</span>
+      <span>Job job_654d68af</span>
+    </footer>
+  </div>
+</body>
+</html>

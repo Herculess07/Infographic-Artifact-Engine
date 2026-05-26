@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digestion Process</title>
+  <style>
+    :root {
+      --primary:      #C0832A;
+      --node-bg:      #FDF0DC;
+      --node-border:  #C0832A;
+      --bg:           #FDFAF5;
+      --title:        #3D2B0D;
+      --text:         #4A3520;
+      --fact-bg:      #F5EEF8;
+      --fact-border:  #8E44AD;
+      --badge-shadow: rgba(192,131,42,0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                   'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 20px 60px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 660px; margin: 0 auto; }
+
+    /* Header */
+    .header { text-align: center; margin-bottom: 44px; }
+    .type-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      font-size: clamp(22px, 5vw, 34px);
+      font-weight: 800;
+      color: var(--title);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .subtitle { font-size: 13px; color: var(--text); opacity: 0.6; font-weight: 500; }
+
+    /* Flowchart */
+    .flow { display: flex; flex-direction: column; align-items: stretch; }
+    .flow-node { display: flex; align-items: center; gap: 16px; }
+    .step-badge {
+      flex-shrink: 0;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px var(--badge-shadow);
+    }
+    .step-card {
+      flex: 1;
+      background: var(--node-bg);
+      border: 2px solid var(--node-border);
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+      transition: box-shadow .2s ease;
+    }
+    .step-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.11); }
+    .step-card p { font-size: 15px; font-weight: 600; color: var(--title); line-height: 1.4; }
+
+    /* Arrow connector */
+    .flow-arrow {
+      display: flex; flex-direction: column; align-items: center;
+      padding-left: 54px; /* visually centres under step-badge */
+      margin: 6px 0;
+    }
+    .arrow-line { width: 2px; height: 28px; background: var(--node-border); opacity: .4; }
+    .arrow-head {
+      width: 0; height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 9px solid var(--node-border);
+      opacity: .55;
+    }
+
+    /* Key facts */
+    .facts { margin-top: 48px; }
+    .facts-title {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 1.6px; text-transform: uppercase;
+      color: var(--title); opacity: .5; margin-bottom: 14px;
+    }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    .fact-card {
+      background: var(--fact-bg);
+      border: 1.5px solid var(--fact-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .fact-card p { font-size: 13px; font-weight: 500; color: var(--title); line-height: 1.45; }
+
+    /* Footer */
+    .footer {
+      margin-top: 52px; text-align: center;
+      font-size: 11px; color: var(--text); opacity: .3;
+      display: flex; justify-content: center; gap: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .step-card p { font-size: 14px; }
+      .facts-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <span class="type-badge">Flowchart</span>
+      <h1>Digestion Process</h1>
+      <p class="subtitle">Class 10 · Science · Demo Chapter</p>
+    </header>
+    <section class="flow" aria-label="Flowchart steps">
+      <!-- §step-1§ --><div class="flow-node" data-section-id="step-1" data-editable="true"><div class="step-badge" aria-hidden="true">1</div><div class="step-card"><p>Mouth chews food</p></div></div><!-- §/step-1§ -->
+      <div class="flow-arrow" aria-hidden="true"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <!-- §step-2§ --><div class="flow-node" data-section-id="step-2" data-editable="true"><div class="step-badge" aria-hidden="true">2</div><div class="step-card"><p>Stomach acids break it down</p></div></div><!-- §/step-2§ -->
+      <div class="flow-arrow" aria-hidden="true"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <!-- §step-3§ --><div class="flow-node" data-section-id="step-3" data-editable="true"><div class="step-badge" aria-hidden="true">3</div><div class="step-card"><p>Small intestine absorbs nutrients</p></div></div><!-- §/step-3§ -->
+      <div class="flow-arrow" aria-hidden="true"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+      <!-- §step-4§ --><div class="flow-node" data-section-id="step-4" data-editable="true"><div class="step-badge" aria-hidden="true">4</div><div class="step-card"><p>Large intestine absorbs water</p></div></div><!-- §/step-4§ -->
+    </section>
+    <section class="facts" aria-label="Key facts"><p class="facts-title">Key Facts</p><div class="facts-grid"><div class="fact-card"><p>Digestion takes 24-72 hours.</p></div></div></section>
+    <footer class="footer">
+      <span>CosmicQ Artifact Engine</span>
+      <span aria-hidden="true">·</span>
+      <span>Job test_flowchart_bee5</span>
+    </footer>
+  </div>
+</body>
+</html>

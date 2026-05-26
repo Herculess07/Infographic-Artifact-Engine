@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from urllib.parse import urlparse
 from typing import Any
 
 from app.core.logger import B, DIM, GR, MA, R, YE, div, indent, log, pjson
@@ -21,10 +22,14 @@ class OpenAIProvider:
         return self._chat_completion(system_prompt=system_prompt, user_prompt=user_prompt)
 
     def generate_json(self, *, system_prompt: str, user_prompt: str) -> dict[str, Any]:
+        # Anthropic's OpenAI-compatible endpoint rejects `response_format={"type": "json_object"}`.
+        # Keep structured output for OpenAI-compatible providers that support it, but fall back to
+        # prompt-based JSON parsing for Anthropic-compatible endpoints.
+        response_format = None if self._is_anthropic_compat() else {"type": "json_object"}
         message = self._chat_completion(
             system_prompt=system_prompt,
             user_prompt=user_prompt,
-            response_format={"type": "json_object"},
+            response_format=response_format,
         )
         return parse_json_object(message)
 
@@ -81,3 +86,10 @@ class OpenAIProvider:
         )
 
         return message
+
+    def _is_anthropic_compat(self) -> bool:
+        if not self._base_url:
+            return False
+
+        host = urlparse(self._base_url).netloc.lower()
+        return "anthropic.com" in host

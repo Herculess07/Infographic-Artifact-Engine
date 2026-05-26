@@ -135,10 +135,18 @@ class PieChartRenderer(BaseRenderer):
         const pct = total > 0 ? ((values[i] / total) * 100).toFixed(1) : '—';
         const item = document.createElement('div');
         item.className = 'legend-item';
-        item.innerHTML =
-          '<span class="legend-dot" style="background:' + colors[i] + '"></span>' +
-          '<span class="legend-label">' + label + '</span>' +
-          '<span class="legend-pct">' + pct + '%</span>';
+        const dot = document.createElement('span');
+        dot.className = 'legend-dot';
+        dot.style.background = colors[i];
+        const labelEl = document.createElement('span');
+        labelEl.className = 'legend-label';
+        labelEl.textContent = label;
+        const pctEl = document.createElement('span');
+        pctEl.className = 'legend-pct';
+        pctEl.textContent = pct + '%';
+        item.appendChild(dot);
+        item.appendChild(labelEl);
+        item.appendChild(pctEl);
         legendEl.appendChild(item);
       }});
 

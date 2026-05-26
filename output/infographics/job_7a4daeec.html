@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Performance &amp; Insights Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --primary:      hsl(200,70%,38%);
+      --node-bg:      hsl(200,35%,95%);
+      --node-border:  hsl(200,60%,55%);
+      --bg:           hsl(200,20%,99%);
+      --title:        hsl(200,30%,15%);
+      --text:         hsl(200,15%,25%);
+      --fact-bg:      hsl(350,40%,96%);
+      --fact-border:  hsl(350,55%,60%);
+      --badge-shadow: hsla(200,50%,45%,0.30);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; padding: 40px 20px 60px; line-height: 1.5;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 40px; }
+    .type-badge {
+      display: inline-block; background: var(--primary); color: #fff;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 14px;
+    }
+    .header h1 {
+      font-size: clamp(22px, 5vw, 34px); font-weight: 800;
+      color: var(--title); line-height: 1.2; margin-bottom: 8px;
+    }
+    .subtitle { font-size: 13px; color: var(--text); opacity: 0.6; font-weight: 500; }
+    .chart-section { margin-bottom: 44px; }
+    .chart-box {
+      background: #fff; border: 2px solid var(--node-border);
+      border-radius: 20px; padding: 28px 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+    .facts { margin-top: 20px; }
+    .facts-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.6px;
+      text-transform: uppercase; color: var(--title); opacity: .5; margin-bottom: 14px;
+    }
+    .facts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+    .fact-card { background: var(--fact-bg); border: 1.5px solid var(--fact-border); border-radius: 12px; padding: 12px 16px; }
+    .fact-card p { font-size: 13px; font-weight: 500; color: var(--title); line-height: 1.45; }
+    .footer { margin-top: 52px; text-align: center; font-size: 11px; color: var(--text); opacity: .3; display: flex; justify-content: center; gap: 8px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <span class="type-badge">Bar Chart</span>
+      <h1>Monthly Performance &amp; Insights Dashboard</h1>
+      <p class="subtitle">Data Literacy</p>
+    </header>
+    <section class="chart-section" aria-label="Bar chart">
+      <div class="chart-box">
+        <canvas id="chart_job_7a4daeec" role="img" aria-label="Monthly Performance &amp; Insights Dashboard bar chart"></canvas>
+      </div>
+    </section>
+    <section class="facts" aria-label="Key facts"><p class="facts-title">Key Facts</p><div class="facts-grid"><div class="fact-card"><p>Significant upward trend identified in Q4 (Confidence: High)</p></div><div class="fact-card"><p>Stability baseline established in mid-year cycles (Confidence: Medium)</p></div><div class="fact-card"><p>Positive correlation between monthly initiatives and growth (Confidence: High)</p></div></div></section>
+    <footer class="footer">
+      <span>CosmicQ Artifact Engine</span>
+      <span aria-hidden="true">·</span>
+      <span>Job job_7a4daeec</span>
+    </footer>
+  </div>
+  <script>
+    (function() {
+      const ctx = document.getElementById('chart_job_7a4daeec');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+          datasets: [{
+            label: 'Monthly Performance &amp; Insights Dashboard',
+            data: [120.0, 135.0, 130.0, 155.0, 170.0, 165.0, 190.0, 210.0, 205.0, 230.0, 260.0, 285.0],
+            backgroundColor: ["hsl(200,70%,38%)CC", "hsl(200,60%,50%)CC", "hsl(350,65%,45%)CC", "hsl(200,60%,55%)CC", "hsl(200,70%,38%)CC", "hsl(200,60%,50%)CC", "hsl(350,65%,45%)CC", "hsl(200,60%,55%)CC", "hsl(200,70%,38%)CC", "hsl(200,60%,50%)CC", "hsl(350,65%,45%)CC", "hsl(200,60%,55%)CC"],
+            borderColor: ["hsl(200,70%,38%)CC", "hsl(200,60%,50%)CC", "hsl(350,65%,45%)CC", "hsl(200,60%,55%)CC", "hsl(200,70%,38%)CC", "hsl(200,60%,50%)CC", "hsl(350,65%,45%)CC", "hsl(200,60%,55%)CC", "hsl(200,70%,38%)CC", "hsl(200,60%,50%)CC", "hsl(350,65%,45%)CC", "hsl(200,60%,55%)CC"],
+            borderWidth: 0,
+            borderRadius: 10,
+            borderSkipped: false,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          animation: { duration: 800, easing: 'easeOutQuart' },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'hsl(200,30%,15%)',
+              titleColor: '#fff',
+              bodyColor: '#fff',
+              cornerRadius: 8,
+              padding: 10,
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: 'hsl(200,15%,25%)',
+                font: { size: 13, weight: '600' },
+                maxRotation: 30,
+              },
+              border: { display: false }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: 'hsl(200,60%,55%)33', lineWidth: 1 },
+              ticks: {
+                color: 'hsl(200,15%,25%)',
+                font: { size: 12 },
+                padding: 8,
+              },
+              border: { display: false }
+            }
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

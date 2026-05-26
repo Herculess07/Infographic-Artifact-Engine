@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life of Albert Einstein</title>
+  <style>
+    :root {
+      --primary:      hsl(45,70%,38%);
+      --node-bg:      hsl(45,35%,95%);
+      --node-border:  hsl(45,60%,55%);
+      --bg:           hsl(45,20%,98%);
+      --title:        hsl(45,30%,15%);
+      --text:         hsl(45,15%,25%);
+      --fact-bg:      hsl(195,40%,96%);
+      --fact-border:  hsl(195,55%,60%);
+      --badge-shadow: hsla(45,50%,45%,0.30);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                   'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; padding: 40px 20px 60px; line-height: 1.5;
+    }
+    .wrap { max-width: 680px; margin: 0 auto; }
+
+    /* Header */
+    .header { text-align: center; margin-bottom: 44px; }
+    .type-badge {
+      display: inline-block; background: var(--primary); color: #fff;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 5px 14px; border-radius: 100px;
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      font-size: clamp(22px, 5vw, 34px); font-weight: 800;
+      color: var(--title); line-height: 1.2; margin-bottom: 8px;
+    }
+    .subtitle { font-size: 13px; color: var(--text); opacity: 0.6; font-weight: 500; }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; }
+    .tl-item { display: flex; gap: 20px; align-items: flex-start; }
+    .tl-left {
+      display: flex; flex-direction: column; align-items: center;
+      flex-shrink: 0; width: 40px;
+    }
+    .tl-dot {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      font-size: 15px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px var(--badge-shadow);
+      flex-shrink: 0;
+    }
+    .tl-line { width: 2px; flex: 1; min-height: 32px; background: var(--node-border); opacity: .35; }
+    .tl-card {
+      flex: 1; background: var(--node-bg);
+      border: 2px solid var(--node-border); border-radius: 14px;
+      padding: 14px 20px; margin-bottom: 24px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+      transition: box-shadow .2s ease;
+    }
+    .tl-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.10); }
+    .tl-card p { font-size: 15px; font-weight: 600; color: var(--title); line-height: 1.4; }
+
+    /* Key facts */
+    .facts { margin-top: 48px; }
+    .facts-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.6px;
+      text-transform: uppercase; color: var(--title); opacity: .5; margin-bottom: 14px;
+    }
+    .facts-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px;
+    }
+    .fact-card {
+      background: var(--fact-bg); border: 1.5px solid var(--fact-border);
+      border-radius: 12px; padding: 12px 16px;
+    }
+    .fact-card p { font-size: 13px; font-weight: 500; color: var(--title); line-height: 1.45; }
+
+    /* Footer */
+    .footer {
+      margin-top: 52px; text-align: center; font-size: 11px;
+      color: var(--text); opacity: .3;
+      display: flex; justify-content: center; gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .tl-card p { font-size: 14px; }
+      .facts-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <span class="type-badge">Timeline</span>
+      <h1>Life of Albert Einstein</h1>
+      <p class="subtitle">History of Science</p>
+    </header>
+    <section class="timeline" aria-label="Timeline">
+      <!-- §step-1§ --><div class="tl-item" data-section-id="step-1" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">1</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1879 – Birth in Ulm, Germany</p></div></div><!-- §/step-1§ -->
+      <!-- §step-2§ --><div class="tl-item" data-section-id="step-2" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">2</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1896 – Enrolls at ETH Zurich</p></div></div><!-- §/step-2§ -->
+      <!-- §step-3§ --><div class="tl-item" data-section-id="step-3" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">3</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1900 – Graduates from ETH Zurich</p></div></div><!-- §/step-3§ -->
+      <!-- §step-4§ --><div class="tl-item" data-section-id="step-4" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">4</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1901 – Obtains Swiss citizenship</p></div></div><!-- §/step-4§ -->
+      <!-- §step-5§ --><div class="tl-item" data-section-id="step-5" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">5</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1905 – Miracle Year (Annus Mirabilis): 4 groundbreaking papers</p></div></div><!-- §/step-5§ -->
+      <!-- §step-6§ --><div class="tl-item" data-section-id="step-6" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">6</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1905 – Special Theory of Relativity published</p></div></div><!-- §/step-6§ -->
+      <!-- §step-7§ --><div class="tl-item" data-section-id="step-7" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">7</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1905 – E=mc² introduced</p></div></div><!-- §/step-7§ -->
+      <!-- §step-8§ --><div class="tl-item" data-section-id="step-8" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">8</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1909 – Appointed Professor at University of Zurich</p></div></div><!-- §/step-8§ -->
+      <!-- §step-9§ --><div class="tl-item" data-section-id="step-9" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">9</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1915 – General Theory of Relativity published</p></div></div><!-- §/step-9§ -->
+      <!-- §step-10§ --><div class="tl-item" data-section-id="step-10" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">10</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1919 – Theory confirmed during solar eclipse</p></div></div><!-- §/step-10§ -->
+      <!-- §step-11§ --><div class="tl-item" data-section-id="step-11" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">11</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1921 – Nobel Prize in Physics awarded</p></div></div><!-- §/step-11§ -->
+      <!-- §step-12§ --><div class="tl-item" data-section-id="step-12" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">12</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1933 – Flees Nazi Germany, emigrates to USA</p></div></div><!-- §/step-12§ -->
+      <!-- §step-13§ --><div class="tl-item" data-section-id="step-13" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">13</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1933 – Joins Institute for Advanced Study, Princeton</p></div></div><!-- §/step-13§ -->
+      <!-- §step-14§ --><div class="tl-item" data-section-id="step-14" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">14</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1939 – Signs letter to President Roosevelt about atomic bomb</p></div></div><!-- §/step-14§ -->
+      <!-- §step-15§ --><div class="tl-item" data-section-id="step-15" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">15</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1940 – Becomes US citizen</p></div></div><!-- §/step-15§ -->
+      <!-- §step-16§ --><div class="tl-item" data-section-id="step-16" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">16</div>    <div class="tl-line"></div>  </div>  <div class="tl-card"><p>1952 – Offered Presidency of Israel, declines</p></div></div><!-- §/step-16§ -->
+      <!-- §step-17§ --><div class="tl-item" data-section-id="step-17" data-editable="true">  <div class="tl-left">    <div class="tl-dot" aria-hidden="true">17</div>      </div>  <div class="tl-card"><p>1955 – Death in Princeton, New Jersey</p></div></div><!-- §/step-17§ -->
+    </section>
+    <section class="facts" aria-label="Key facts"><p class="facts-title">Key Facts</p><div class="facts-grid"><div class="fact-card"><p>Born: 14 March 1879, Ulm, Kingdom of Württemberg, Germany</p></div><div class="fact-card"><p>Died: 18 April 1955, Princeton, New Jersey, USA</p></div><div class="fact-card"><p>1905 is called his &#x27;Miracle Year&#x27; — he published 4 revolutionary papers</p></div><div class="fact-card"><p>Special Theory of Relativity changed physics forever</p></div><div class="fact-card"><p>Won Nobel Prize in Physics in 1921 for the photoelectric effect</p></div><div class="fact-card"><p>General Theory of Relativity published in 1915</p></div><div class="fact-card"><p>Fled Nazi Germany in 1933 and never returned</p></div><div class="fact-card"><p>His brain was preserved after death for scientific study</p></div><div class="fact-card"><p>Time magazine named him &#x27;Person of the Century&#x27; in 1999</p></div></div></section>
+    <footer class="footer">
+      <span>CosmicQ Artifact Engine</span>
+      <span aria-hidden="true">·</span>
+      <span>Job job_07d0444b</span>
+    </footer>
+  </div>
+</body>
+</html>

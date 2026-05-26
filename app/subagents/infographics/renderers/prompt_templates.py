@@ -36,6 +36,9 @@ HARD RULES — violating any of these fails the quality check:
 7. Min body font-size: 14px. Include responsive rules for 375px width.
 8. Include a <footer> with "CosmicQ Artifact Engine · Job {job_id}".
 9. Keep HTML under 200 lines — be concise, no verbose comments inside HTML.
+10. Security: no iframes, forms, object/embed tags, inline event handlers,
+    javascript: URLs, meta refresh, external URLs, or scripts except the
+    Chart.js CDN + one chart initialization script for bar_chart/pie_chart.
 """.strip()
 
 

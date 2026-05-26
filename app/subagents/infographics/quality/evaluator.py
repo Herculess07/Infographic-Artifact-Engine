@@ -18,6 +18,7 @@ import re
 from html.parser import HTMLParser
 
 from app.models.infographic import InfographicSpec, QualityResult
+from app.subagents.infographics.html_safety import HTMLSafetyError, validate_generated_html
 
 # ──────────────────────────────────────────────────────────────────────────────
 # Constants
@@ -115,10 +116,22 @@ def _check_density(spec: InfographicSpec, html_content: str) -> tuple[float, lis
     return score, issues
 
 
-def _check_validity(html_content: str) -> tuple[float, list[str]]:
-    """Basic HTML structure checks: <title> present, <img> tags have alt."""
+def _check_validity(
+    spec: InfographicSpec,
+    html_content: str,
+) -> tuple[float, list[str]]:
+    """Basic HTML and safety checks: <title>, img alt, unsafe active content."""
     issues: list[str] = []
     score = 1.0
+
+    try:
+        validate_generated_html(
+            html_content,
+            allow_chart_scripts=spec.render_path == "chart_path",
+        )
+    except HTMLSafetyError as exc:
+        issues.append(f"Unsafe HTML: {exc}")
+        score -= 0.5
 
     if "<title>" not in html_content.lower():
         issues.append("Missing <title> tag")
@@ -168,7 +181,7 @@ def evaluate(spec: InfographicSpec, html_content: str) -> QualityResult:
 
     content_score,  content_issues  = _check_content(spec, html_lower)
     density_score,  density_issues  = _check_density(spec, html_content)
-    validity_score, validity_issues = _check_validity(html_content)
+    validity_score, validity_issues = _check_validity(spec, html_content)
     font_score,     font_issues     = _check_font_size(html_content)
 
     composite = (

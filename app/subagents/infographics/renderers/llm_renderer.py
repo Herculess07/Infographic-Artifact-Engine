@@ -12,9 +12,10 @@ from __future__ import annotations
 import re
 
 from app.core.logger import log
-from app.models.infographic import InfographicSpec
+from app.models.infographic import InfographicSpec, RenderPath
 from app.services.llm.factory import get_llm_provider
 from app.services.llm.provider import LLMProviderError, LLMProviderNotConfigured
+from app.subagents.infographics.html_safety import HTMLSafetyError, validate_generated_html
 from app.subagents.infographics.renderers.base import OUTPUT_DIR, BaseRenderer, ensure_output_dir
 from app.subagents.infographics.renderers.prompt_templates import (
     RENDERER_SYSTEM_PROMPT,
@@ -60,7 +61,16 @@ class LLMRenderer(BaseRenderer):
         if not html:
             raise LLMRendererError("LLM returned no recognisable HTML.")
 
-        # 4. Validate node coverage
+        # 4. Safety gate before previewable HTML is written.
+        try:
+            html = validate_generated_html(
+                html,
+                allow_chart_scripts=spec.render_path == RenderPath.CHART_PATH,
+            )
+        except HTMLSafetyError as exc:
+            raise LLMRendererError(f"LLM HTML failed safety checks: {exc}") from exc
+
+        # 5. Validate node coverage
         nodes = spec.content_scaffold.key_nodes
         if nodes:
             missing = _missing_nodes(html, nodes)
@@ -76,7 +86,7 @@ class LLMRenderer(BaseRenderer):
                     job_id, len(missing), len(nodes), missing[:3],
                 )
 
-        # 5. Write file
+        # 6. Write file
         out_path = OUTPUT_DIR / f"{job_id}.html"
         out_path.write_text(html, encoding="utf-8")
         log.info(

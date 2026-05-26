@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant vs Animal Cells</title>
+  <style>
+    :root {
+      --primary:      #27AE60;
+      --secondary:    #2ECC71;
+      --node-bg:      #E8F8F0;
+      --node-border:  #27AE60;
+      --bg:           #F0FBF5;
+      --title:        #1A3D2B;
+      --text:         #1E4D35;
+      --fact-bg:      #FEF5E7;
+      --fact-border:  #E67E22;
+      --badge-shadow: rgba(39,174,96,0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                   'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; padding: 40px 20px 60px; line-height: 1.5;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+
+    /* Header */
+    .header { text-align: center; margin-bottom: 44px; }
+    .type-badge {
+      display: inline-block; background: var(--primary); color: #fff;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 5px 14px; border-radius: 100px;
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      font-size: clamp(22px, 5vw, 34px); font-weight: 800;
+      color: var(--title); line-height: 1.2; margin-bottom: 8px;
+    }
+    .subtitle { font-size: 13px; color: var(--text); opacity: 0.6; font-weight: 500; }
+
+    /* Table wrapper */
+    .table-wrap { overflow-x: auto; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .comp-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; }
+
+    /* Header row */
+    .comp-table thead tr { background: var(--primary); }
+    .comp-table thead th {
+      padding: 16px 20px; text-align: left;
+      font-size: 13px; font-weight: 700; color: #fff; letter-spacing: .5px;
+    }
+    .comp-table thead .feature-header { background: rgba(0,0,0,.12); }
+    .comp-table thead .col-0 { background: var(--primary); }
+    .comp-table thead .col-1 { background: var(--secondary); }
+
+    /* Body rows */
+    .comp-table tbody tr { border-bottom: 1px solid var(--node-border); opacity: 1; }
+    .comp-table tbody tr:last-child { border-bottom: none; }
+    .comp-table tbody .row-alt { background: var(--node-bg); }
+    .feature-cell {
+      padding: 14px 20px; font-size: 14px; font-weight: 600;
+      color: var(--title); max-width: 220px;
+    }
+    .cell { padding: 14px 20px; text-align: center; }
+    .cell-marker { font-size: 18px; color: var(--node-border); opacity: .5; }
+
+    /* Key differences */
+    .facts { margin-top: 40px; }
+    .facts-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 1.6px;
+      text-transform: uppercase; color: var(--title); opacity: .5; margin-bottom: 14px;
+    }
+    .facts-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;
+    }
+    .fact-card {
+      background: var(--fact-bg); border: 1.5px solid var(--fact-border);
+      border-radius: 12px; padding: 12px 16px;
+    }
+    .fact-card p { font-size: 13px; font-weight: 500; color: var(--title); line-height: 1.45; }
+
+    /* Footer */
+    .footer {
+      margin-top: 52px; text-align: center; font-size: 11px;
+      color: var(--text); opacity: .3;
+      display: flex; justify-content: center; gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .feature-cell, .cell { padding: 10px 12px; font-size: 13px; }
+      .facts-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <span class="type-badge">Comparison Table</span>
+      <h1>Plant vs Animal Cells</h1>
+      <p class="subtitle">Class 10 · Science · Demo Chapter</p>
+    </header>
+    <section class="table-section" aria-label="Comparison table">
+      <div class="table-wrap"><table class="comp-table"><thead><tr><th class="feature-header">Feature</th><th class="col-header col-0">Plant Cell</th><th class="col-header col-1">Animal Cell</th></tr></thead><tbody><!-- §row-1§ --><tr class="" data-section-id="row-1" data-editable="true"><td class="feature-cell"><p>Has Cell Wall</p></td><td class="cell col-0"><span class="cell-marker">—</span></td><td class="cell col-1"><span class="cell-marker">—</span></td></tr><!-- §/row-1§ --><!-- §row-2§ --><tr class="row-alt" data-section-id="row-2" data-editable="true"><td class="feature-cell"><p>Has Chloroplasts</p></td><td class="cell col-0"><span class="cell-marker">—</span></td><td class="cell col-1"><span class="cell-marker">—</span></td></tr><!-- §/row-2§ --><!-- §row-3§ --><tr class="" data-section-id="row-3" data-editable="true"><td class="feature-cell"><p>Fixed Shape</p></td><td class="cell col-0"><span class="cell-marker">—</span></td><td class="cell col-1"><span class="cell-marker">—</span></td></tr><!-- §/row-3§ --><!-- §row-4§ --><tr class="row-alt" data-section-id="row-4" data-editable="true"><td class="feature-cell"><p>Large Vacuole</p></td><td class="cell col-0"><span class="cell-marker">—</span></td><td class="cell col-1"><span class="cell-marker">—</span></td></tr><!-- §/row-4§ --></tbody></table></div>
+    </section>
+    <section class="facts" aria-label="Key differences"><p class="facts-title">Key Differences</p><div class="facts-grid"><div class="fact-card"><p>Plant cells are rigid.</p></div><div class="fact-card"><p>Animal cells are flexible.</p></div></div></section>
+    <footer class="footer">
+      <span>CosmicQ Artifact Engine</span>
+      <span aria-hidden="true">·</span>
+      <span>Job test_comparison_table_5c24</span>
+    </footer>
+  </div>
+</body>
+</html>

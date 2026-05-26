@@ -5,277 +5,2463 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Infographic Studio - CosmicQ</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap');
+
     :root {
-      --bg:#f6f8fb; --surface:#ffffff; --surface2:#f1f4f8; --surface3:#e8edf3;
-      --border:#d8e0ea; --primary:#256d63; --primary-strong:#1f5a52;
-      --accent:#b25f27; --danger:#b42318; --text:#17212b; --text-sub:#64748b;
-      --ok:#14755d; --radius:8px; --shadow:0 18px 48px rgba(26,38,52,.08);
-    }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{height:100%}
-    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-         background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
-    button,textarea{font:inherit}
-
-    nav{min-height:64px;padding:12px clamp(16px,3vw,32px);display:flex;align-items:center;gap:12px;
-        border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;
-        background:rgba(255,255,255,.94);backdrop-filter:blur(14px)}
-    .logo{width:36px;height:36px;border-radius:var(--radius);background:#17212b;color:#fff;
-          display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:.4px}
-    nav h1{font-size:16px;font-weight:760;letter-spacing:0}
-    .status-wrap{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-sub);min-width:0}
-    #api-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .dot{width:8px;height:8px;border-radius:50%;background:var(--danger);transition:background .3s;flex:0 0 auto}
-    .dot.on{background:var(--ok)}
-
-    .main{display:grid;grid-template-columns:minmax(312px,392px) minmax(0,1fr);
-          flex:1;min-height:0;height:calc(100vh - 64px);overflow:hidden}
-
-    /* Left panel */
-    .left{background:var(--surface);padding:20px;border-right:1px solid var(--border);min-width:0;
-           display:flex;flex-direction:column;gap:16px;overflow-y:auto}
-    label{display:block;font-size:11px;font-weight:760;color:#475569;
-           text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
-    textarea{width:100%;background:var(--surface2);border:1px solid var(--border);
-              border-radius:var(--radius);color:var(--text);font-family:inherit;
-              font-size:14px;line-height:1.6;padding:13px 14px;resize:vertical;
-              min-height:128px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
-    textarea:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px rgba(37,109,99,.12)}
-    textarea::placeholder{color:var(--text-sub)}
-
-    .pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .pill{min-height:38px;padding:9px 10px;border-radius:var(--radius);background:#fff;
-           border:1px solid var(--border);color:#344054;font-size:12px;font-weight:680;
-           cursor:pointer;transition:all .18s;text-align:left;line-height:1.2;white-space:normal}
-    .pill:hover{border-color:var(--primary);color:var(--primary);background:#eef7f4}
-
-    #btn-gen{width:100%;min-height:46px;padding:13px 14px;background:var(--primary);
-              color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:760;
-              cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
-              transition:background .2s,transform .1s,box-shadow .2s;box-shadow:0 10px 22px rgba(37,109,99,.18)}
-    #btn-gen:hover:not(:disabled){background:var(--primary-strong);transform:translateY(-1px)}
-    #btn-gen:disabled{opacity:.5;cursor:not-allowed;transform:none}
-    .spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;
-           border-radius:50%;animation:spin .7s linear infinite;display:none}
-    @keyframes spin{to{transform:rotate(360deg)}}
-
-    .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);
-           padding:14px;display:none;box-shadow:0 1px 0 rgba(16,24,40,.02)}
-    .card-title{font-size:11px;font-weight:760;color:var(--accent);
-                 text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px}
-    .row{display:flex;justify-content:space-between;padding:5px 0;
-          border-bottom:1px solid var(--surface3);font-size:12px;gap:12px}
-    .row:last-child{border-bottom:none}
-    .rk{color:var(--text-sub)} .rv{font-weight:600;text-align:right;max-width:170px;word-break:break-word}
-
-    /* quality */
-    .q-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-    .q-num{font-size:26px;font-weight:820}
-    .badge{padding:3px 8px;border-radius:999px;font-size:10px;font-weight:760;text-transform:uppercase;letter-spacing:.8px}
-    .pass{background:#e7f6ef;color:var(--ok);border:1px solid #a8dec8}
-    .fail{background:#fff1f0;color:var(--danger);border:1px solid #f4b2aa}
-    .bar-t{width:100%;height:6px;border-radius:999px;background:var(--surface3);overflow:hidden}
-    .bar-f{height:100%;border-radius:100px;transition:width .8s}
-    .q-dims{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:11px;color:var(--text-sub)}
-    .q-dims span{color:var(--text);font-weight:600}
-
-    /* section editor */
-    #section-card{display:none}
-    .section-list{display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto}
-    .sec-btn{padding:8px 10px;background:var(--surface2);border:1px solid var(--border);
-              border-radius:8px;color:var(--text-sub);font-size:12px;font-weight:600;
-              cursor:pointer;text-align:left;transition:all .2s}
-    .sec-btn:hover{border-color:var(--primary);color:var(--primary);background:#fff}
-    .sec-btn.active{border-color:var(--primary);color:var(--primary);background:#eef7f4}
-    #patch-area{display:none;margin-top:10px}
-    #patch-text{width:100%;background:var(--surface2);border:1px solid var(--border);
-                 border-radius:9px;color:var(--text);font-family:inherit;font-size:13px;
-                 padding:9px 12px;resize:vertical;min-height:70px;outline:none}
-    #patch-text:focus{border-color:var(--primary)}
-    #btn-patch{margin-top:8px;width:100%;padding:10px;background:#17212b;color:#fff;
-                border:none;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;
-                transition:background .2s}
-    #btn-patch:hover:not(:disabled){background:#2b3642}
-    #btn-patch:disabled{opacity:.5;cursor:not-allowed}
-
-    #err{background:#fff1f0;border:1px solid #f4b2aa;border-radius:var(--radius);
-          padding:10px 14px;font-size:12px;color:var(--danger);display:none}
-
-    /* Right panel */
-    .right{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
-    .pbar{min-height:52px;padding:10px 18px;border-bottom:1px solid var(--border);
-           display:flex;align-items:center;gap:10px;background:#fff;min-width:0}
-    .pbar span{font-size:12px;color:var(--text-sub)}
-    #jid{font-size:11px;color:var(--text-sub);font-family:monospace}
-    .btn-sm{padding:7px 12px;border-radius:var(--radius);border:1px solid var(--border);
-             background:#fff;color:var(--text);font-size:11px;font-weight:760;
-             cursor:pointer;transition:all .2s;margin-left:auto}
-    .btn-sm:hover{border-color:var(--primary);color:var(--primary);background:#eef7f4}
-    .btn-sm:disabled{opacity:.4;cursor:not-allowed}
-
-    .pwrap{flex:1;min-height:0;overflow:hidden;position:relative;background:#edf2f6;padding:16px}
-    #iframe{width:100%;height:100%;border:1px solid var(--border);border-radius:var(--radius);
-            background:#fff;display:none;box-shadow:var(--shadow)}
-    .empty{position:absolute;inset:16px;display:flex;flex-direction:column;
-            align-items:center;justify-content:center;gap:14px;color:var(--text-sub);
-            border:1px dashed #c6d0dc;border-radius:var(--radius);background:rgba(255,255,255,.52)}
-    .empty-mark{width:76px;height:54px;border:1px solid #cbd5e1;border-radius:var(--radius);
-                display:grid;grid-template-columns:1.1fr 1fr 1.3fr;align-items:end;gap:6px;padding:9px;background:#fff}
-    .empty-mark i{display:block;border-radius:5px;background:#cbd5e1}
-    .empty-mark i:nth-child(1){height:50%}
-    .empty-mark i:nth-child(2){height:82%;background:#8db8af}
-    .empty-mark i:nth-child(3){height:64%;background:#d3a075}
-    .empty p{font-size:14px;text-align:center;padding:0 16px}
-
-    #overlay{position:absolute;inset:16px;background:rgba(255,255,255,.9);
-               display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-    .bspin{width:48px;height:48px;border:4px solid var(--surface3);border-top-color:var(--primary);
-            border-radius:50%;animation:spin .8s linear infinite}
-    #lmsg{font-size:14px;font-weight:760} #lsub{font-size:12px;color:var(--text-sub);text-align:center}
-
-    /* renderer badge */
-    #renderer-badge{display:none;padding:4px 9px;border-radius:999px;font-size:10px;
-                     font-weight:760;text-transform:uppercase;letter-spacing:.6px;margin-left:4px;white-space:nowrap}
-    .rb-llm{background:#edf4ff;color:#235a99;border:1px solid #bfd7f6}
-    .rb-static{background:#fff5e7;color:#9a5318;border:1px solid #efc58d}
-
-    @media (max-width: 960px) {
-      body{overflow:auto}
-      nav{flex-wrap:wrap;align-items:flex-start}
-      .status-wrap{width:100%;margin-left:0;padding-top:9px;border-top:1px solid var(--surface3);justify-content:space-between}
-      .main{display:flex;flex-direction:column;height:auto;min-height:calc(100vh - 64px);overflow:visible}
-      .left{width:100%;min-width:0;border-right:0;border-bottom:1px solid var(--border);overflow:visible}
-      .right{min-height:72vh;overflow:visible}
-      .pwrap{min-height:62vh;overflow:visible}
-      #iframe{min-height:62vh}
-      #jid{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      --bg: #0a0a0f;
+      --surface: rgba(255, 255, 255, 0.03);
+      --surface-hover: rgba(255, 255, 255, 0.06);
+      --surface-accent: rgba(124, 106, 247, 0.1);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(124, 106, 247, 0.25);
+      --primary: #7c6af7;
+      --primary-strong: #6452df;
+      --accent: #7c6af7;
+      --danger: #ef4444;
+      --text: #f0f0f5;
+      --text-sub: #6b6b80;
+      --ok: #10b981;
+      --radius: 16px;
+      --radius-pill: 9999px;
+      --shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      --glow: 0 0 15px rgba(124, 106, 247, 0.25);
     }
 
-    @media (max-width: 560px) {
-      nav{padding:12px}
-      nav h1{font-size:15px}
-      .logo{width:34px;height:34px}
-      .main,.left,.right,.pbar,.pwrap{width:100%;max-width:100vw}
-      .status-wrap{width:auto;margin-left:auto;padding-top:0;border-top:0;justify-content:flex-end}
-      #api-txt,#renderer-badge{display:none !important}
-      .left{padding:14px;gap:14px}
-      textarea{width:calc(100vw - 28px);min-height:140px;font-size:15px;max-width:100%;min-width:0}
-      .pills{grid-template-columns:1fr}
-      .pills,#btn-gen,.card,#err{width:calc(100vw - 28px);max-width:100%}
-      .pill{width:100%;min-height:36px;max-width:100%;min-width:0}
-      #btn-gen{position:sticky;bottom:10px;z-index:20}
-      .pbar{padding:10px 12px;gap:8px;flex-wrap:wrap}
-      .btn-sm{margin-left:0}
-      .pwrap{padding:10px;min-height:66vh}
-      .empty,#overlay{inset:10px}
-      #iframe{min-height:66vh}
-      .q-dims{grid-template-columns:1fr}
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    @media (max-width: 360px) {
-      .pills{grid-template-columns:1fr}
+    html, body {
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 50% -20%, rgba(124, 106, 247, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 10% 80%, rgba(124, 106, 247, 0.05) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Nav Bar */
+    nav {
+      min-height: 64px;
+      padding: 12px clamp(16px, 4vw, 32px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary) 0%, #a295fc 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 15px rgba(124, 106, 247, 0.4);
+    }
+
+    nav h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    
+    .accent-text {
+      color: var(--primary);
+    }
+
+    .status-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-sub);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--danger);
+      box-shadow: 0 0 8px var(--danger);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .dot.on {
+      background: var(--ok);
+      box-shadow: 0 0 8px var(--ok);
+      animation: healthPulse 2s infinite;
+    }
+    @keyframes healthPulse {
+      0% { transform: scale(1); box-shadow: 0 0 4px var(--ok); }
+      50% { transform: scale(1.15); box-shadow: 0 0 12px var(--ok); }
+      100% { transform: scale(1); box-shadow: 0 0 4px var(--ok); }
+    }
+
+    /* Main Container */
+    .main-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      width: 100%;
+      min-height: 0;
+    }
+
+    /* Greeting Section */
+    .greeting-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 180px 20px;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .display-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      background: linear-gradient(135deg, #ffffff 0%, #c3bbfd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .display-subtitle {
+      font-size: clamp(14px, 2vw, 17px);
+      color: var(--text-sub);
+      line-height: 1.5;
+      max-width: 540px;
+    }
+
+    /* Suggestion Chips & Floating Input */
+    .footer-input-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, #0a0a0f 60%, transparent 100%);
+      padding: 24px 20px 32px 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      pointer-events: none;
+    }
+
+    .suggestion-chips, .input-bar-wrapper {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    /* Chips styles */
+    .suggestion-chips {
+      overflow: hidden;
+      width: 100%;
+      mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 20px;
+      scrollbar-width: none;
+      justify-content: flex-start;
+    }
+    
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chips-scroll .pill {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      line-height: 1.2;
+    }
+
+    .chips-scroll .pill:hover {
+      background: var(--surface-accent);
+      border-color: var(--border-accent);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(124, 106, 247, 0.15);
+    }
+
+    /* Input Bar */
+    .input-bar-wrapper {
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      border-radius: 28px;
+      transition: box-shadow 0.3s;
+    }
+
+    .input-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      padding: 8px 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-bar:focus-within {
+      border-color: rgba(124, 106, 247, 0.4);
+      box-shadow: 0 0 15px rgba(124, 106, 247, 0.25);
+    }
+
+    /* Mode Toggle */
+    .mode-toggle {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .mode-toggle.fast {
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.15);
+      border-color: rgba(52, 211, 153, 0.25);
+    }
+    
+    .mode-toggle.full {
+      color: #a78bfa;
+      background: rgba(124, 106, 247, 0.15);
+      border-color: rgba(124, 106, 247, 0.25);
+    }
+
+    .mode-toggle:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Textarea */
+    .input-bar textarea {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 8px 4px;
+      resize: none;
+      height: 36px;
+      max-height: 140px;
+      overflow-y: auto;
+    }
+
+    .input-bar textarea::placeholder {
+      color: var(--text-sub);
+    }
+
+    /* Send Button */
+    #btn-gen {
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    #btn-gen:not(:disabled) {
+      background: var(--primary);
+      box-shadow: 0 0 12px rgba(124, 106, 247, 0.4);
+    }
+
+    #btn-gen:hover:not(:disabled) {
+      background: var(--primary-strong);
+      transform: scale(1.05);
+      box-shadow: 0 0 18px rgba(124, 106, 247, 0.6);
+    }
+
+    #btn-gen:disabled {
+      opacity: 0.35;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-sub);
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .send-icon {
+      transition: transform 0.2s;
+    }
+    
+    #btn-gen:hover:not(:disabled) .send-icon {
+      transform: translate(1px, -1px);
+    }
+
+    /* Spin spinner inside button */
+    .spin {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Chat Feed Workspace */
+    .chat-feed {
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px 220px 20px;
+      box-sizing: border-box;
+    }
+
+    body.generation-active .chat-feed {
+      display: flex;
+    }
+
+    body.generation-active .greeting-section {
+      display: none;
+    }
+
+    /* Chat Rows */
+    .chat-row {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      animation: slideUp 0.4s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user-row {
+      align-items: flex-end;
+    }
+
+    .system-row {
+      align-items: stretch;
+    }
+
+    /* User Bubble */
+    .user-bubble {
+      background: rgba(124, 106, 247, 0.15);
+      border: 1px solid rgba(124, 106, 247, 0.25);
+      border-radius: 18px 18px 2px 18px;
+      padding: 14px 20px;
+      max-width: 75%;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+    }
+
+    .card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Pipeline Status Card */
+    .pipeline-card {
+      padding: 16px 20px;
+      background: rgba(124, 106, 247, 0.03);
+      border-color: rgba(124, 106, 247, 0.15);
+    }
+    
+    .pipeline-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    
+    .pipeline-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-sub);
+    }
+    
+    .pipeline-job-id {
+      font-size: 11px;
+      color: var(--text-sub);
+      font-family: monospace;
+    }
+    
+    .pipeline-status-details {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pipeline-stage {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pipeline-progress {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Error Display styling */
+    #err {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #fca5a5;
+      display: none;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.1);
+    }
+
+    /* Double column row for desktop */
+    .double-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    
+    @media (max-width: 768px) {
+      .double-column {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Content Review */
+    .review-summary {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+    }
+    
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .review-item {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color 0.2s;
+    }
+    
+    .review-item:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    
+    .review-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    
+    .review-state {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      color: var(--text-sub);
+    }
+    
+    .review-points {
+      margin-left: 18px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    
+    .review-meta {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+    
+    .review-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .review-btn, .review-primary, .format-use {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .review-btn:hover, .review-primary:hover, .format-use:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+    
+    .review-btn.danger:hover {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.25);
+      color: #f87171;
+    }
+    
+    .review-btn:disabled, .review-primary:disabled, .format-use:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    
+    .review-primary {
+      width: 100%;
+      margin-top: 16px;
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    
+    .review-primary:hover:not(:disabled) {
+      background: var(--primary-strong);
+      border-color: var(--primary-strong);
+    }
+
+    /* Format Selection Card */
+    .format-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .format-option {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.01);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    
+    .format-option.recommended {
+      border-color: rgba(124, 106, 247, 0.35);
+      background: rgba(124, 106, 247, 0.02);
+    }
+    
+    .format-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    
+    .format-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    
+    .format-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+    }
+    
+    .format-reason {
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    
+    .format-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    
+    .format-chip {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px 8px;
+    }
+    
+    .format-use {
+      width: 100%;
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      text-align: center;
+    }
+
+    /* Preview & Action Container */
+    .preview-card {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      height: 70vh;
+      min-height: 520px;
+    }
+
+    .preview-toolbar {
+      flex: 0 0 auto;
+      min-height: 52px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.01);
+    }
+    
+    .toolbar-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-sm:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-sm:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Renderer badge */
+    #renderer-badge {
+      display: none;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .rb-llm {
+      background: rgba(124, 106, 247, 0.15);
+      color: #a295fc;
+      border: 1px solid rgba(124, 106, 247, 0.25);
+    }
+
+    .rb-static {
+      background: rgba(245, 158, 11, 0.1);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .pwrap {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: #060609;
+    }
+
+    #iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #fff;
+      display: none;
+    }
+
+    .empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: var(--text-sub);
+      background: rgba(10, 10, 15, 0.5);
+    }
+
+    .empty-mark {
+      width: 76px;
+      height: 54px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1.3fr;
+      align-items: end;
+      gap: 6px;
+      padding: 9px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    
+    .empty-mark i {
+      display: block;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .empty-mark i:nth-child(1) { height: 50%; }
+    .empty-mark i:nth-child(2) { height: 82%; background: rgba(52, 211, 153, 0.3); }
+    .empty-mark i:nth-child(3) { height: 64%; background: rgba(124, 106, 247, 0.3); }
+
+    .empty p {
+      font-size: 14px;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    #overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      z-index: 10;
+    }
+
+    .bspin {
+      width: 48px;
+      height: 48px;
+      border: 3px solid rgba(255, 255, 255, 0.05);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s cubic-bezier(0.5, 0.1, 0.4, 0.9) infinite;
+      box-shadow: 0 0 15px rgba(124, 106, 247, 0.1);
+    }
+
+    #lmsg {
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    #lsub {
+      font-size: 13px;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    /* Spec details card styling */
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      gap: 12px;
+    }
+    
+    .row:last-child {
+      border-bottom: none;
+    }
+    
+    .rk {
+      color: var(--text-sub);
+    }
+    
+    .rv {
+      font-weight: 600;
+      color: var(--text);
+      text-align: right;
+      max-width: 220px;
+      word-break: break-word;
+    }
+
+    /* Quality report details card styling */
+    .q-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    
+    .q-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    
+    .badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .pass {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    
+    .fail {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+    
+    .bar-t {
+      width: 100%;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    
+    .bar-f {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.8s ease-out;
+    }
+    
+    .q-dims {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    
+    .q-dims span {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Section editor styling */
+    .section-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+      padding-right: 4px;
+    }
+    
+    .sec-btn {
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+    
+    .sec-btn:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    
+    .sec-btn.active {
+      border-color: var(--primary);
+      color: #fff;
+      background: rgba(124, 106, 247, 0.15);
+      box-shadow: 0 0 10px rgba(124, 106, 247, 0.15);
+    }
+    
+    #patch-area {
+      display: none;
+      animation: fadeIn 0.3s;
+    }
+    
+    #patch-text {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 12px;
+      resize: vertical;
+      min-height: 80px;
+      outline: none;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    
+    #patch-text:focus {
+      border-color: var(--primary);
+    }
+    
+    .section-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    
+    #btn-patch, #btn-regen {
+      width: 100%;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    #btn-regen {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    
+    #btn-patch:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    #btn-regen:hover:not(:disabled) {
+      background: var(--primary-strong);
+    }
+    
+    /* Chat Thread */
+    .chat-thread {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      width: 100%;
+      padding: 40px clamp(16px, 4vw, 32px) 140px clamp(16px, 4vw, 32px); /* substantial bottom padding to clear floating input */
+      box-sizing: border-box;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      scroll-behavior: smooth;
+    }
+
+    body:not(.generation-active) .chat-thread {
+      justify-content: center;
+      align-items: center;
+    }
+
+    body.generation-active .chat-thread {
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+
+    /* Greeting Section */
+    .greeting-section {
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      margin-bottom: 24px;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    body.generation-active .greeting-section {
+      display: none;
+    }
+
+    .display-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      background: linear-gradient(135deg, #ffffff 0%, #c3bbfd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .display-subtitle {
+      font-size: clamp(14px, 2vw, 17px);
+      color: var(--text-sub);
+      line-height: 1.5;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Suggestion Chips */
+    .suggestion-chips {
+      width: 100%;
+      max-width: 720px;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      animation: fadeIn 1s ease-out;
+    }
+
+    body.generation-active .suggestion-chips {
+      display: none;
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 20px;
+      scrollbar-width: none;
+      justify-content: flex-start;
+    }
+    
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chips-scroll .pill {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      line-height: 1.2;
+    }
+
+    .chips-scroll .pill:hover {
+      background: var(--surface-accent);
+      border-color: var(--border-accent);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(124, 106, 247, 0.15);
+    }
+
+    /* Message Bubbles layout */
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .message-row {
+      display: flex;
+      width: 100%;
+      animation: bubbleFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes bubbleFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .teacher-row {
+      justify-content: flex-end;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .teacher-bubble {
+      background: rgba(124, 106, 247, 0.15);
+      border: 1px solid rgba(124, 106, 247, 0.25);
+      border-radius: 18px 18px 4px 18px;
+      color: #ffffff;
+      padding: 12px 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 75%;
+      word-break: break-word;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .teacher-avatar {
+      background: linear-gradient(135deg, var(--primary) 0%, #a295fc 100%);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(124, 106, 247, 0.3);
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .ai-row {
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+
+    .ai-bubble {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px 18px 18px 4px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #f0f0f5;
+      padding: 14px 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 80%;
+      word-break: break-word;
+      box-shadow: var(--shadow);
+    }
+
+    /* Typing Indicator inside AI Bubble */
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px;
+    }
+    
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--text-sub);
+      border-radius: 50%;
+      animation: pulse 1.4s infinite ease-in-out both;
+    }
+    
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0s; }
+    
+    @keyframes pulse {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    /* Glass Chat Cards styling */
+    .glass-chat-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      width: 100%;
+      margin-top: 8px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chat-card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-card-subtitle {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: -12px;
+    }
+
+    /* Content Plan Rows inside Card */
+    .section-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      gap: 16px;
+      transition: opacity 0.2s;
+    }
+
+    .section-row:last-child {
+      border-bottom: none;
+    }
+
+    .section-row.approved {
+      opacity: 0.65;
+    }
+
+    .section-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .section-row.approved .section-dot {
+      background: var(--ok);
+      box-shadow: 0 0 6px var(--ok);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .section-purpose {
+      font-size: 12px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-left: 14px;
+    }
+
+    .section-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      align-items: center;
+    }
+
+    /* Action pills */
+    .chat-btn-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    .chat-btn-pill:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .chat-btn-pill.approve {
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.06);
+      border-color: rgba(52, 211, 153, 0.15);
+    }
+
+    .chat-btn-pill.approve:hover {
+      background: rgba(52, 211, 153, 0.15);
+      border-color: rgba(52, 211, 153, 0.25);
+    }
+
+    .chat-btn-pill.danger {
+      color: #f87171;
+    }
+    .chat-btn-pill.danger:hover {
+      background: rgba(248, 113, 113, 0.12);
+      border-color: rgba(248, 113, 113, 0.25);
+    }
+
+    .section-approved-mark {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ok);
+    }
+
+    .chat-btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 15px rgba(124, 106, 247, 0.2);
+    }
+
+    .chat-btn-primary:hover:not(:disabled) {
+      background: var(--primary-strong);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(124, 106, 247, 0.3);
+    }
+
+    .chat-btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Visual Format option card inside thread */
+    .format-options-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .format-option-card {
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.01);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .format-option-card.recommended {
+      border-left: 3px solid var(--primary);
+      background: rgba(124, 106, 247, 0.02);
+      border-color: rgba(124, 106, 247, 0.2);
+    }
+
+    .format-option-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .format-option-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .format-option-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      background: rgba(124, 106, 247, 0.15);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .format-option-reason {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    .format-option-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .format-option-chip {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+    }
+
+    .format-option-action {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .format-option-action:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(124, 106, 247, 0.2);
+    }
+
+    /* Progress steps inside bubble */
+    .progress-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .progress-step-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .progress-step-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .progress-step-icon.pending {
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      background: transparent;
+    }
+
+    .progress-step-icon.active {
+      border: 2px solid var(--primary);
+      background: rgba(124, 106, 247, 0.1);
+      box-shadow: 0 0 8px var(--primary);
+      animation: pulseActiveRing 1.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseActiveRing {
+      0%, 100% { box-shadow: 0 0 4px rgba(124, 106, 247, 0.2); }
+      50% { box-shadow: 0 0 10px rgba(124, 106, 247, 0.6); }
+    }
+
+    .progress-step-icon.done {
+      background: var(--ok);
+      border: 2px solid var(--ok);
+      color: #ffffff;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.3);
+    }
+
+    .progress-step-label {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .progress-step-item.done .progress-step-label {
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+    }
+
+    .progress-step-item.active .progress-step-label {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 0 8px var(--primary);
+    }
+
+    /* Quality inline badge styling */
+    .quality-score-summary {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 12px;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quality-dimensions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-sub);
+      align-items: center;
+    }
+
+    .quality-dimension-item.green {
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .quality-dimension-item.amber {
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    /* Responsive styles for layout */
+    @media (max-width: 768px) {
+      nav {
+        padding: 12px 16px;
+      }
+      .nav-left h1 {
+        font-size: 16px;
+      }
+      .logo {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+      }
+      .status-wrap #api-txt {
+        max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .footer-input-container {
+        padding: 16px 12px 24px 12px;
+      }
+      .suggestion-chips, .input-bar-wrapper {
+        max-width: 100%;
+      }
+      .chips-scroll {
+        padding: 4px 10px;
+      }
+      .input-bar {
+        padding: 6px 8px;
+        gap: 8px;
+      }
+      .mode-toggle {
+        padding: 5px 10px;
+        font-size: 11px;
+      }
+      .input-bar textarea {
+        font-size: 13px;
+        height: 32px;
+      }
+      #btn-gen {
+        width: 34px;
+        height: 34px;
+      }
+      .chat-feed {
+        padding: 24px 12px 180px 12px;
+        gap: 16px;
+      }
+      .user-bubble {
+        max-width: 85%;
+        font-size: 14px;
+        padding: 10px 16px;
+      }
+      .glass-card {
+        padding: 16px;
+      }
+      .preview-card {
+        height: 60vh;
+        min-height: 400px;
+      }
+    }
+
+    /* FULLSCREEN OVERLAY */
+    .fs-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      animation: fadeInOverlay 0.25s ease-out;
+    }
+
+    @keyframes fadeInOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .fs-close-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 20px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 2100;
+      outline: none;
+    }
+
+    .fs-close-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.05) rotate(90deg);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .fs-iframe-container {
+      width: 100%;
+      height: 100%;
+      max-width: 1200px;
+      max-height: 90vh;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      animation: zoomInOverlay 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes zoomInOverlay {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .fs-iframe-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #ffffff;
+    }
+
+    /* FLOATING SECTION EDITOR PANEL */
+    .floating-editor-panel {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .editor-pill-btn {
+      pointer-events: auto;
+      background: rgba(124, 106, 247, 0.2);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(124, 106, 247, 0.4);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(124, 106, 247, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      font-family: inherit;
+    }
+
+    .editor-pill-btn:hover {
+      background: rgba(124, 106, 247, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(124, 106, 247, 0.35);
+    }
+
+    .editor-expanded-card {
+      pointer-events: auto;
+      width: 280px;
+      max-height: 420px;
+      background: rgba(15, 15, 25, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUpFade 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .editor-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex: 0 0 auto;
+    }
+
+    .editor-header h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .editor-close-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-sub);
+      font-size: 11px;
+      cursor: pointer;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .editor-close-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .editor-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .floating-editor-panel .section-list {
+      max-height: 150px;
+      margin-bottom: 4px;
+    }
+
+    .floating-editor-panel .sec-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 12px;
+      padding: 8px 12px;
+    }
+
+    .floating-editor-panel .sec-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    .floating-editor-panel .sec-btn.active {
+      background: rgba(124, 106, 247, 0.15);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .floating-editor-panel textarea {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      resize: vertical;
+      min-height: 60px;
+      width: 100%;
+      margin-bottom: 8px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .floating-editor-panel textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 8px rgba(124, 106, 247, 0.3);
+    }
+
+    .floating-editor-panel .section-actions {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 8px;
+    }
+
+    .floating-editor-panel #btn-patch, .floating-editor-panel #btn-regen {
+      padding: 8px;
+      font-size: 11px;
+      border-radius: 6px;
+    }
+
+    /* PREMIUM INFOGRAPHIC PREVIEW CARD */
+    .infographic-preview-card {
+      padding: 0 !important;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      background: rgba(15, 15, 25, 0.4) !important;
+    }
+
+    .preview-card-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .toolbar-left .preview-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 150px;
+    }
+
+    .toolbar-left .type-chip {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      text-transform: capitalize;
+    }
+
+    .toolbar-left #renderer-badge {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: var(--radius-pill);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toolbar-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .toolbar-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .toolbar-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .iframe-container {
+      background: #ffffff;
+      padding: 0;
+      margin: 0;
+      height: 480px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .iframe-container iframe {
+      width: 100%;
+      height: 480px;
+      border: none;
+      display: block;
+      border-radius: 0;
+    }
+
+    .preview-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .quality-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .quality-badge.passed {
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .quality-badge.failed {
+      background: rgba(239, 68, 68, 0.12);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .feedback-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-sub);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .feedback-btn:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .feedback-btn.active-good {
+      background: rgba(16, 185, 129, 0.1) !important;
+      color: #34d399 !important;
+      border-color: rgba(16, 185, 129, 0.2) !important;
+    }
+
+    .feedback-btn.active-bad {
+      background: rgba(239, 68, 68, 0.1) !important;
+      color: #f87171 !important;
+      border-color: rgba(239, 68, 68, 0.2) !important;
+    }
+
+    /* ADDITIONAL STYLES: BUBBLE TRANSITIONS & ANIMATIONS */
+    .message-row {
+      animation: bubbleSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes bubbleSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-chat-card, .ai-bubble > div {
+      animation: contentFadeIn 200ms ease-out 60ms both;
+    }
+    @keyframes contentFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Staggered Suggestion Chips */
+    .chips-scroll .pill {
+      opacity: 0;
+      animation: chipFadeIn 0.3s ease-out forwards;
+    }
+    @keyframes chipFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Progress step states transition */
+    .progress-step-item, .progress-step-icon, .progress-step-label, .progress-bar-fill {
+      transition: all 0.20s ease-in-out;
+    }
+
+    /* Section row remove transitions */
+    .section-row {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .section-row.fade-out {
+      opacity: 0 !important;
+      transform: translateX(-15px);
+      height: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      margin: 0 !important;
+      border: none !important;
+      overflow: hidden;
+    }
+
+    /* Spring card expanding animation */
+    .editor-expanded-card {
+      animation: slideUpSpring 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    @keyframes slideUpSpring {
+      from { opacity: 0; transform: translateY(30px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Premium quality score fail badge styles */
+    .quality-badge.failed-amber {
+      background: rgba(245, 158, 11, 0.12) !important;
+      color: #fbbf24 !important;
+      border: 1px solid rgba(245, 158, 11, 0.25) !important;
+    }
+
+    /* Glass Error Card Styles */
+    .error-card {
+      border: 1px solid rgba(239, 68, 68, 0.2) !important;
+      background: rgba(239, 68, 68, 0.04) !important;
+      padding: 16px 20px;
+    }
+    .error-card-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fca5a5;
+      margin-bottom: 8px;
+    }
+    .error-card-text {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .error-card-btn {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .error-card-btn:hover {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    /* Inline section patch error text */
+    .patch-error-text {
+      font-size: 11px;
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.15);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    /* RESPONSIVENESS AND MOBILE SHEET RULES */
+    @media (max-width: 768px) {
+      .floating-editor-panel {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100% !important;
+        align-items: center;
+        pointer-events: none;
+      }
+      .editor-pill-btn {
+        margin-bottom: 12px;
+      }
+      .editor-expanded-card {
+        width: 100% !important;
+        max-height: 50vh !important;
+        border-radius: 20px 20px 0 0 !important;
+        border-bottom: none !important;
+        animation: bottomSheetSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      @keyframes bottomSheetSlide {
+        from { transform: translateY(100%); }
+        to { transform: translateY(0); }
+      }
+      .iframe-container, .iframe-container iframe {
+        height: 320px !important;
+      }
+      .footer-input-container {
+        padding: 12px 16px 20px 16px !important;
+      }
+      .input-bar-wrapper {
+        max-width: 100% !important;
+      }
+      .chips-scroll {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
     }
   </style>
 </head>
 <body>
 
 <nav>
-  <div class="logo" aria-hidden="true">CQ</div>
-  <h1>Infographic Studio</h1>
+  <div class="nav-left">
+    <div class="logo" aria-hidden="true">CQ</div>
+    <h1>CosmicQ <span class="accent-text">Studio</span></h1>
+  </div>
   <div class="status-wrap">
     <div class="dot" id="dot"></div>
     <span id="api-txt">checking...</span>
-    <span id="renderer-badge"></span>
   </div>
 </nav>
 
-<div class="main">
+<main class="main-container">
 
-  <!-- Left -->
-  <aside class="left">
+  <!-- Scrollable conversation thread -->
+  <div class="chat-thread" id="chat-thread">
+    
+    <!-- Greeting Section (inside centered empty thread) -->
+    <section class="greeting-section" id="greeting-section">
+      <h2 class="display-title">What would you like to teach today?</h2>
+      <p class="display-subtitle">Describe your topic and I'll create an infographic for your students</p>
+    </section>
 
-    <div>
-      <label for="prompt">Describe your infographic</label>
-      <textarea id="prompt" placeholder="e.g. Photosynthesis for Class 7 Biology"></textarea>
-    </div>
-
-    <div>
-      <label>Quick prompts</label>
-      <div class="pills">
-        <button type="button" class="pill" data-p="Flowchart of the digestive system for Class 7 Biology">Digestive Flow</button>
-        <button type="button" class="pill" data-p="Timeline of Indian Independence Movement for Class 10 History">Independence Timeline</button>
-        <button type="button" class="pill" data-p="Compare Plant Cell vs Animal Cell for Class 9 Biology">Cell Comparison</button>
-        <button type="button" class="pill" data-p="Water cycle as a cycle diagram for Class 6 Science">Water Cycle</button>
-        <button type="button" class="pill" data-p="Pie chart of Earth atmosphere composition for Class 8">Atmosphere Chart</button>
-        <button type="button" class="pill" data-p="Concept map of Newton Laws of Motion for Class 9 Physics">Newton Laws</button>
-        <button type="button" class="pill" data-p="Labeled diagram of the human heart for Class 8 Biology">Human Heart</button>
+    <!-- Suggestion Chips Row -->
+    <div class="suggestion-chips" id="suggestion-chips">
+      <div class="chips-scroll">
+        <button type="button" class="pill" data-p="Photosynthesis for Class 7 Biology">Photosynthesis · Class 7</button>
+        <button type="button" class="pill" data-p="Water cycle as a cycle diagram for Class 6 Science">Water Cycle · Class 6</button>
+        <button type="button" class="pill" data-p="Labeled diagram of the human heart for Class 8 Biology">Human Heart · Class 8</button>
+        <button type="button" class="pill" data-p="Concept map of Newton Laws of Motion for Class 9 Physics">Newton's Laws · Class 9</button>
+        <button type="button" class="pill" data-p="Compare Plant Cell vs Animal Cell for Class 9 Biology">Cell Comparison · Class 9</button>
+        <button type="button" class="pill" data-p="Timeline of Indian Independence Movement for Class 10 History">Independence Timeline · Class 10</button>
       </div>
     </div>
 
-    <button type="button" id="btn-gen" onclick="generate()">
-      <div class="spin" id="spin"></div>
-      <span id="btn-lbl">Generate Infographic</span>
+    <!-- Messages Container -->
+    <div class="messages-list" id="messages-list"></div>
+
+  </div>
+
+  <!-- Floating Input Bar Footer -->
+  <footer class="footer-input-container">
+    <div class="input-bar-wrapper">
+      <div class="input-bar">
+        <!-- Left: Inline Mode Toggle -->
+        <button type="button" id="mode-toggle-btn" class="mode-toggle fast">Fast</button>
+        
+        <!-- Center: Textarea -->
+        <textarea id="prompt" placeholder="Describe your topic..." rows="1"></textarea>
+        
+        <!-- Right: Send Button -->
+        <button type="button" id="btn-gen" onclick="generate()">
+          <div class="spin" id="spin" style="display: none;"></div>
+          <span id="btn-lbl" style="display:none">Generate</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="send-icon"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hidden Original Workspace/Cards to keep existing JS intact but invisible for now -->
+  <div style="display: none;">
+    <div class="seg">
+      <button type="button" class="seg-btn active" data-mode="fast">Fast</button>
+      <button type="button" class="seg-btn" data-mode="full">Review</button>
+    </div>
+    <div id="chat-feed">
+      <div id="user-prompt-bubble"></div>
+      <div id="pipeline-status-row"></div>
+      <div id="jid"></div>
+      <div id="stage-txt"></div>
+      <div id="progress-txt"></div>
+      <div id="err"></div>
+      <div id="content-card">
+        <div id="content-summary"></div>
+        <div id="content-list"></div>
+        <button id="btn-approve-plan"></button>
+      </div>
+      <div id="format-card">
+        <div id="format-list"></div>
+      </div>
+      <div id="preview-container-row">
+        <span id="renderer-badge"></span>
+        <button id="btn-open"></button>
+        <div id="empty"></div>
+        <div id="overlay">
+          <div id="lmsg"></div>
+          <div id="lsub"></div>
+        </div>
+        <iframe id="iframe"></iframe>
+      </div>
+      <div id="specs-quality-row">
+        <div id="spec-card">
+          <div id="spec-rows"></div>
+        </div>
+        <div id="q-card">
+          <div id="q-num"></div>
+          <div id="q-badge"></div>
+          <div id="bar-f"></div>
+          <div id="q-dims"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Overlay -->
+  <div id="fs-overlay" class="fs-overlay" style="display: none;">
+    <button type="button" class="fs-close-btn" onclick="closeFullscreenOverlay()">✕</button>
+    <div class="fs-iframe-container">
+      <iframe id="fs-iframe" sandbox="allow-scripts"></iframe>
+    </div>
+  </div>
+
+  <!-- Floating Section Editor Panel -->
+  <div id="floating-editor-container" class="floating-editor-panel" style="display: none;">
+    <!-- Collapsed state button -->
+    <button type="button" id="floating-editor-pill" class="editor-pill-btn" onclick="toggleFloatingEditor(true)">
+      ✏️ Edit Sections
     </button>
-
-    <div id="err" role="alert"></div>
-
-    <!-- Spec -->
-    <div class="card" id="spec-card">
-      <div class="card-title">Infographic Details</div>
-      <div id="spec-rows"></div>
-    </div>
-
-    <!-- Quality -->
-    <div class="card" id="q-card">
-      <div class="card-title">Quality Report</div>
-      <div class="q-row">
-        <div class="q-num" id="q-num">-</div>
-        <div class="badge" id="q-badge"></div>
+    
+    <!-- Expanded state glass panel -->
+    <div id="floating-editor-card" class="editor-expanded-card" style="display: none;">
+      <div class="editor-header">
+        <h3>✏️ Edit Sections</h3>
+        <button type="button" class="editor-close-btn" onclick="toggleFloatingEditor(false)">✕</button>
       </div>
-      <div class="bar-t"><div class="bar-f" id="bar-f"></div></div>
-      <div class="q-dims" id="q-dims"></div>
-    </div>
-
-    <!-- Section editor -->
-    <div class="card" id="section-card">
-      <div class="card-title">Edit Sections</div>
-      <div class="section-list" id="section-list"></div>
-      <div id="patch-area">
-        <textarea id="patch-text" placeholder="New text for this section..."></textarea>
-        <button type="button" id="btn-patch" onclick="patchSection()">Apply Patch</button>
+      <div class="editor-content">
+        <div id="section-list" class="section-list"></div>
+        <div id="patch-area" style="display: none;">
+          <textarea id="patch-text" placeholder="Select a section to patch..."></textarea>
+          <div class="section-actions">
+            <button type="button" id="btn-patch" onclick="patchSection()">Apply Patch</button>
+            <button type="button" id="btn-regen" onclick="regenerateSection()">Regenerate</button>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
 
-  </aside>
-
-  <!-- Right -->
-  <section class="right">
-    <div class="pbar">
-      <span>Preview</span>
-      <span id="jid">-</span>
-      <button type="button" class="btn-sm" onclick="openTab()" id="btn-open" disabled>Open</button>
-    </div>
-    <div class="pwrap">
-      <div class="empty" id="empty">
-        <div class="empty-mark" aria-hidden="true"><i></i><i></i><i></i></div>
-        <p>Your infographic will appear here</p>
-      </div>
-      <div id="overlay">
-        <div class="bspin"></div>
-        <div id="lmsg">Preparing layout</div>
-        <div id="lsub">Planning the structure</div>
-      </div>
-      <iframe id="iframe" title="Infographic preview"></iframe>
-    </div>
-  </section>
-
-</div>
+</main>
 
 <script>
   const API = 'http://localhost:8000';
   let jobId = null;
   let activeSec = null;
   let stageT = null;
+  let pipelineMode = 'fast';
 
   // Health
   async function checkHealth() {
@@ -285,21 +2471,30 @@
       const r = await fetch(`${API}/health`, { signal: AbortSignal.timeout(3000) });
       if (!r.ok) throw new Error();
       const d = await r.json();
-      dot.classList.toggle('on', d.llm_configured);
-      txt.textContent = d.llm_configured ? `online - ${d.llm_provider}` : 'model key missing';
+      if (dot) dot.classList.toggle('on', d.llm_configured);
+      if (txt) txt.textContent = d.llm_configured ? `online - ${d.llm_provider}` : 'model key missing';
     } catch {
-      dot.classList.remove('on');
-      txt.textContent = 'offline - start server';
+      if (dot) dot.classList.remove('on');
+      if (txt) txt.textContent = 'offline - start server';
     }
   }
   checkHealth();
-  setInterval(checkHealth, 10000);
+  // setInterval(checkHealth, 10000);
 
   // Prompt pills
   document.querySelectorAll('.pill[data-p]').forEach(b =>
     b.addEventListener('click', () => {
       document.getElementById('prompt').value = b.dataset.p;
       document.getElementById('prompt').focus();
+    })
+  );
+
+  document.querySelectorAll('.seg-btn[data-mode]').forEach(b =>
+    b.addEventListener('click', () => {
+      pipelineMode = b.dataset.mode;
+      document.querySelectorAll('.seg-btn').forEach(btn =>
+        btn.classList.toggle('active', btn.dataset.mode === pipelineMode)
+      );
     })
   );
 
@@ -316,8 +2511,10 @@
     stageT = setInterval(() => { i = Math.min(i+1, STAGES.length-1); setStage(i); }, 2800);
   }
   function setStage(i) {
-    document.getElementById('lmsg').textContent = STAGES[i][0];
-    document.getElementById('lsub').textContent = STAGES[i][1];
+    const lmsg = document.getElementById('lmsg');
+    if (lmsg) lmsg.textContent = STAGES[i][0];
+    const lsub = document.getElementById('lsub');
+    if (lsub) lsub.textContent = STAGES[i][1];
   }
   function stopStages() { clearInterval(stageT); }
 
@@ -329,10 +2526,13 @@
     hideErr();
     reset();
     try {
+      const body = pipelineMode === 'full'
+        ? { teacher_payload: { topic: prompt, pipeline_mode: 'full', source_prompt: prompt } }
+        : { prompt };
       const res = await fetch(`${API}/v1/infographics`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt }),
+        body: JSON.stringify(body),
       });
       if (!res.ok) {
         const e = await res.json().catch(() => ({}));
@@ -341,6 +2541,7 @@
       const data = await res.json();
       setLoading(false);
       renderResults(data);
+      refreshProgress();
     } catch(e) {
       setLoading(false);
       showErr(e.message || 'Network error - is the server running?');
@@ -350,61 +2551,264 @@
   // Render results
   function renderResults(data) {
     jobId = data.job_id;
+    const jidEl = document.getElementById('jid');
+    if (jidEl) jidEl.textContent = data.job_id || '-';
+
+    if (data.status === 'reviewing' && data.content_plan) {
+      renderContentPlan(data.content_plan);
+      setEmptyText(data.content_plan.approved ? 'Content approved. Ready for format selection.' : 'Review content to continue');
+    }
+
+    if (data.status === 'reviewing' && data.spec?.visual_format_selection) {
+      renderVisualFormats(data.spec.visual_format_selection);
+    }
 
     // Spec card
     const s = data.spec;
-    const rows = [
-      ['Type',        s.infographic_type],
-      ['Render path', s.render_path],
-      ['Palette',     s.visual_style?.color_palette],
-      ['Density',     s.visual_style?.density],
-      ['Class',       s.class_level || '-'],
-      ['Subject',     s.subject     || '-'],
-    ];
-    document.getElementById('spec-rows').innerHTML =
-      rows.map(([k,v]) =>
-        `<div class="row"><span class="rk">${k}</span><span class="rv">${v}</span></div>`
-      ).join('');
-    document.getElementById('spec-card').style.display = 'block';
+    if (s) {
+      const rows = [
+        ['Type',        s.infographic_type],
+        ['Render path', s.render_path],
+        ['Palette',     s.visual_style?.color_palette],
+        ['Density',     s.visual_style?.density],
+        ['Class',       s.class_level || '-'],
+        ['Subject',     s.subject     || '-'],
+      ];
+      const specRows = document.getElementById('spec-rows');
+      if (specRows) specRows.innerHTML =
+        rows.map(([k,v]) =>
+          `<div class="row"><span class="rk">${escapeHtml(k)}</span><span class="rv">${escapeHtml(v)}</span></div>`
+        ).join('');
+      const specCard = document.getElementById('spec-card');
+      if (specCard) specCard.style.display = 'block';
+    }
 
     // Quality card
     const q = data.quality;
     if (q) {
       const pct = Math.round(q.score * 100);
-      document.getElementById('q-num').textContent = pct + '%';
+      const qNum = document.getElementById('q-num');
+      if (qNum) qNum.textContent = pct + '%';
       const badge = document.getElementById('q-badge');
-      badge.textContent = q.passed ? 'PASSED' : (data.quality_flag ? 'FLAGGED' : 'FAILED');
-      badge.className = 'badge ' + (q.passed ? 'pass' : 'fail');
+      if (badge) {
+        badge.textContent = q.passed ? 'PASSED' : (data.quality_flag ? 'FLAGGED' : 'FAILED');
+        badge.className = 'badge ' + (q.passed ? 'pass' : 'fail');
+      }
       const fill = document.getElementById('bar-f');
-      fill.style.width = pct + '%';
-      fill.style.background = q.passed ? 'var(--ok)' : 'var(--danger)';
-      document.getElementById('q-dims').innerHTML = [
+      if (fill) {
+        fill.style.width = pct + '%';
+        fill.style.background = q.passed ? 'var(--ok)' : 'var(--danger)';
+      }
+      const qDims = document.getElementById('q-dims');
+      if (qDims) qDims.innerHTML = [
         ['Content', q.content_score], ['Density', q.density_score],
         ['Validity', q.validity_score], ['Font', q.font_score],
       ].map(([k,v]) => `<div>${k}: <span>${Math.round((v||0)*100)}%</span></div>`).join('');
-      document.getElementById('q-card').style.display = 'block';
+      const qCard = document.getElementById('q-card');
+      if (qCard) qCard.style.display = 'block';
     }
 
     // Preview via HTTP (not file://)
     if (data.output_path) {
-      document.getElementById('jid').textContent = data.job_id;
-      document.getElementById('empty').style.display = 'none';
+      const emptyEl = document.getElementById('empty');
+      if (emptyEl) emptyEl.style.display = 'none';
       const iframe = document.getElementById('iframe');
-      iframe.style.display = 'block';
-      iframe.src = `${API}/v1/infographics/${data.job_id}/preview`;
-      document.getElementById('btn-open').disabled = false;
+      if (iframe) {
+        iframe.style.display = 'block';
+        iframe.src = `${API}/v1/infographics/${data.job_id}/preview`;
+      }
+      const btnOpen = document.getElementById('btn-open');
+      if (btnOpen) btnOpen.disabled = false;
 
       // Load sections for editing
       loadSections(data.job_id);
 
       // Renderer badge
       const badge = document.getElementById('renderer-badge');
-      const renderPath = String(s.render_path || 'renderer');
-      badge.textContent = renderPath.replace(/_/g, ' ');
-      badge.className = renderPath.includes('llm') ? 'rb-llm' : 'rb-static';
-      badge.style.display = 'inline-block';
+      if (badge) {
+        const renderPath = String(s?.render_path || 'renderer');
+        badge.textContent = renderPath.replace(/_/g, ' ');
+        badge.className = renderPath.includes('llm') ? 'rb-llm' : 'rb-static';
+        badge.style.display = 'inline-block';
+      }
+    } else if (data.status === 'reviewing') {
+      const btnOpen = document.getElementById('btn-open');
+      if (btnOpen) btnOpen.disabled = true;
     } else {
-      showErr(`Type "${s.infographic_type}" generated but no output file found.`);
+      showErr(s ? `Type "${s.infographic_type}" generated but no output file found.` : 'No output file found.');
+    }
+  }
+
+  // Content review
+  function renderContentPlan(plan) {
+    const sections = plan.sections || [];
+    const approved = sections.filter(s => s.approved).length;
+    const contentSummary = document.getElementById('content-summary');
+    if (contentSummary) contentSummary.textContent = `${approved}/${sections.length} approved`;
+    const contentList = document.getElementById('content-list');
+    if (contentList) contentList.innerHTML = sections.map(section => {
+      const points = (section.key_content || []).map(point =>
+        `<li>${escapeHtml(point)}</li>`
+      ).join('');
+      const meta = [section.teaching_purpose, section.visual_hint, section.difficulty_level]
+        .filter(Boolean)
+        .join(' | ');
+      const state = section.approved ? 'approved' : `v${section.version || 1}`;
+      return `
+        <div class="review-item">
+          <div class="review-head">
+            <div class="review-title">${escapeHtml(section.title)}</div>
+            <div class="review-state">${escapeHtml(state)}</div>
+          </div>
+          <ul class="review-points">${points}</ul>
+          <div class="review-meta">${escapeHtml(meta)}</div>
+          <div class="review-actions">
+            <button type="button" class="review-btn" data-action="approve" data-section-id="${escapeAttr(section.section_id)}">Approve</button>
+            <button type="button" class="review-btn" data-action="simplify" data-section-id="${escapeAttr(section.section_id)}">Simplify</button>
+            <button type="button" class="review-btn" data-action="expand" data-section-id="${escapeAttr(section.section_id)}">Expand</button>
+            <button type="button" class="review-btn" data-action="regenerate" data-section-id="${escapeAttr(section.section_id)}">Regenerate</button>
+            <button type="button" class="review-btn danger" data-action="remove" data-section-id="${escapeAttr(section.section_id)}">Remove</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    if (contentList) document.querySelectorAll('.review-btn[data-action]').forEach(btn =>
+      btn.addEventListener('click', () => reviewSection(btn.dataset.sectionId, btn.dataset.action))
+    );
+    const approveBtn = document.getElementById('btn-approve-plan');
+    if (approveBtn) {
+      approveBtn.disabled = !sections.length || plan.approved;
+      delete approveBtn.dataset.wasDisabled;
+    }
+    const contentCard = document.getElementById('content-card');
+    if (contentCard) contentCard.style.display = 'block';
+  }
+
+  async function reviewSection(sectionId, action) {
+    if (!jobId || !sectionId || !action) return;
+    setReviewBusy(true);
+    hideErr();
+    try {
+      const res = await fetch(`${API}/v1/infographics/${jobId}/content-plan/sections/${sectionId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action }),
+      });
+      if (!res.ok) {
+        const e = await res.json().catch(() => ({}));
+        throw new Error(e.detail || `Error ${res.status}`);
+      }
+      const data = await res.json();
+      renderContentPlan(data.content_plan);
+      setEmptyText(data.content_plan.approved ? 'Content approved. Ready for format selection.' : 'Review content to continue');
+      refreshProgress();
+      if (data.content_plan.approved) await loadVisualFormats();
+    } catch(e) {
+      showErr(e.message);
+    } finally {
+      setReviewBusy(false);
+    }
+  }
+
+  async function approveContentPlan() {
+    if (!jobId) return;
+    setReviewBusy(true);
+    hideErr();
+    try {
+      const res = await fetch(`${API}/v1/infographics/${jobId}/content-plan/approve`, {
+        method: 'POST',
+      });
+      if (!res.ok) {
+        const e = await res.json().catch(() => ({}));
+        throw new Error(e.detail || `Error ${res.status}`);
+      }
+      const data = await res.json();
+      renderContentPlan(data.content_plan);
+      setEmptyText('Content approved. Ready for format selection.');
+      refreshProgress();
+      await loadVisualFormats();
+    } catch(e) {
+      showErr(e.message);
+    } finally {
+      setReviewBusy(false);
+    }
+  }
+
+  async function loadVisualFormats() {
+    if (!jobId) return;
+    setFormatBusy(true);
+    hideErr();
+    try {
+      const res = await fetch(`${API}/v1/infographics/${jobId}/visual-formats`);
+      if (!res.ok) {
+        const e = await res.json().catch(() => ({}));
+        throw new Error(e.detail || `Error ${res.status}`);
+      }
+      const data = await res.json();
+      renderVisualFormats(data.visual_format_selection);
+      refreshProgress();
+    } catch(e) {
+      showErr(e.message);
+    } finally {
+      setFormatBusy(false);
+    }
+  }
+
+  function renderVisualFormats(selection) {
+    const options = selection?.options || [];
+    const formatList = document.getElementById('format-list');
+    if (formatList) formatList.innerHTML = options.map(option => {
+      const tags = [
+        option.infographic_type,
+        option.type_category,
+        option.render_path,
+        option.visual_style?.density,
+      ].filter(Boolean).map(tag =>
+        `<span class="format-chip">${escapeHtml(String(tag).replace(/_/g, ' '))}</span>`
+      ).join('');
+      return `
+        <div class="format-option${option.recommended ? ' recommended' : ''}">
+          <div class="format-top">
+            <div class="format-title">${escapeHtml(option.title)}</div>
+            <div class="format-tag">${option.recommended ? 'Recommended' : ''}</div>
+          </div>
+          <div class="format-reason">${escapeHtml(option.reason || option.preview_hint || '')}</div>
+          <div class="format-meta">${tags}</div>
+          <button type="button" class="format-use" data-option-id="${escapeAttr(option.option_id)}">Use This Format</button>
+        </div>
+      `;
+    }).join('');
+    if (formatList) document.querySelectorAll('.format-use[data-option-id]').forEach(btn =>
+      btn.addEventListener('click', () => selectVisualFormat(btn.dataset.optionId))
+    );
+    const formatCard = document.getElementById('format-card');
+    if (formatCard) formatCard.style.display = options.length ? 'block' : 'none';
+  }
+
+
+  async function selectVisualFormat(optionId) {
+    if (!jobId || !optionId) return;
+    setFormatBusy(true);
+    setLoading(true);
+    hideErr();
+    try {
+      const res = await fetch(`${API}/v1/infographics/${jobId}/visual-formats/select`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ selected_option_id: optionId }),
+      });
+      if (!res.ok) {
+        const e = await res.json().catch(() => ({}));
+        throw new Error(e.detail || `Error ${res.status}`);
+      }
+      const data = await res.json();
+      renderResults(data);
+      refreshProgress();
+    } catch(e) {
+      showErr(e.message);
+    } finally {
+      setLoading(false);
+      setFormatBusy(false);
     }
   }
 
@@ -419,10 +2823,15 @@
       if (!ids.length) return;
 
       const list = document.getElementById('section-list');
+      if (!list) return;
       list.innerHTML = ids.map(id =>
-        `<button type="button" class="sec-btn" data-id="${id}" onclick="selectSection('${id}')">${id}</button>`
+        `<button type="button" class="sec-btn" data-id="${escapeAttr(id)}">${escapeHtml(id)}</button>`
       ).join('');
-      document.getElementById('section-card').style.display = 'block';
+      list.querySelectorAll('.sec-btn').forEach(btn =>
+        btn.addEventListener('click', () => selectSection(btn.dataset.id))
+      );
+      const sectionCard = document.getElementById('section-card');
+      if (sectionCard) sectionCard.style.display = 'block';
     } catch(e) {
       console.warn('Could not load sections', e);
     }
@@ -433,10 +2842,14 @@
     document.querySelectorAll('.sec-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.id === id);
     });
-    document.getElementById('patch-text').value = '';
-    document.getElementById('patch-text').placeholder = `New text for "${id}"...`;
-    document.getElementById('patch-area').style.display = 'block';
-    document.getElementById('patch-text').focus();
+    const patchText = document.getElementById('patch-text');
+    if (patchText) {
+      patchText.value = '';
+      patchText.placeholder = `New text for "${id}"...`;
+      patchText.focus();
+    }
+    const patchArea = document.getElementById('patch-area');
+    if (patchArea) patchArea.style.display = 'block';
   }
 
   async function patchSection() {
@@ -456,14 +2869,12 @@
         const e = await res.json().catch(() => ({}));
         throw new Error(e.detail?.message || e.detail || `Error ${res.status}`);
       }
-      // Refresh iframe
-      const iframe = document.getElementById('iframe');
-      iframe.src = '';
-      setTimeout(() => { iframe.src = `${API}/v1/infographics/${jobId}/preview`; }, 100);
+      refreshIframe();
       document.getElementById('patch-text').value = '';
       document.getElementById('patch-area').style.display = 'none';
       activeSec = null;
       document.querySelectorAll('.sec-btn').forEach(b => b.classList.remove('active'));
+      refreshProgress();
     } catch(e) {
       showErr(e.message);
     } finally {
@@ -472,41 +2883,1108 @@
     }
   }
 
+  async function regenerateSection() {
+    if (!activeSec || !jobId) return;
+    const instruction = document.getElementById('patch-text').value.trim();
+    const btn = document.getElementById('btn-regen');
+    btn.disabled = true;
+    btn.textContent = 'Regenerating...';
+    hideErr();
+    try {
+      const res = await fetch(`${API}/v1/infographics/${jobId}/sections/${activeSec}/regenerate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ instruction: instruction || null }),
+      });
+      if (!res.ok) {
+        const e = await res.json().catch(() => ({}));
+        throw new Error(e.detail?.message || e.detail || `Error ${res.status}`);
+      }
+      const data = await res.json();
+      document.getElementById('patch-text').value = data.regenerated_text || '';
+      refreshIframe();
+      refreshProgress();
+    } catch(e) {
+      showErr(e.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Regenerate';
+    }
+  }
+
   // Helpers
   function setLoading(on) {
-    document.getElementById('btn-gen').disabled = on;
-    document.getElementById('spin').style.display = on ? 'block' : 'none';
-    document.getElementById('btn-lbl').textContent = on ? 'Generating...' : 'Generate Infographic';
-    document.getElementById('overlay').style.display = on ? 'flex' : 'none';
+    const btn = document.getElementById('btn-gen');
+    if (btn) btn.disabled = on;
+    const spin = document.getElementById('spin');
+    if (spin) spin.style.display = on ? 'block' : 'none';
+    const lbl = document.getElementById('btn-lbl');
+    if (lbl) lbl.textContent = on ? 'Generating...' : 'Generate Infographic';
+    const overlay = document.getElementById('overlay');
+    if (overlay) overlay.style.display = on ? 'flex' : 'none';
     if (on) startStages(); else stopStages();
   }
 
   function reset() {
-    ['spec-card','q-card','section-card'].forEach(id =>
-      document.getElementById(id).style.display = 'none'
-    );
-    document.getElementById('iframe').style.display = 'none';
-    document.getElementById('iframe').src = '';
-    document.getElementById('empty').style.display = 'flex';
-    document.getElementById('btn-open').disabled = true;
-    document.getElementById('jid').textContent = '-';
-    document.getElementById('renderer-badge').style.display = 'none';
-    jobId = null; activeSec = null;
+    ['content-card','format-card','spec-card','q-card','section-card'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    });
+    
+    // Reset any legacy iframe if it exists outside the chat cards
+    const legacyIframe = document.getElementById('legacy-iframe');
+    if (legacyIframe) {
+      legacyIframe.style.display = 'none';
+      legacyIframe.src = '';
+    }
+    
+    // Reset optional legacy elements safely
+    const empty = document.getElementById('empty');
+    if (empty) empty.style.display = 'flex';
+    
+    const btnOpen = document.getElementById('btn-open');
+    if (btnOpen) btnOpen.disabled = true;
+    
+    const jid = document.getElementById('jid');
+    if (jid) jid.textContent = '-';
+    
+    const stageTxt = document.getElementById('stage-txt');
+    if (stageTxt) stageTxt.textContent = 'idle';
+    
+    const progressTxt = document.getElementById('progress-txt');
+    if (progressTxt) progressTxt.textContent = '';
+    
+    const rendererBadge = document.getElementById('renderer-badge');
+    if (rendererBadge) rendererBadge.style.display = 'none';
+    
+    jobId = null; 
+    activeSec = null;
+  }
+
+  function setReviewBusy(on) {
+    document.querySelectorAll('.review-btn').forEach(btn => {
+      btn.disabled = on;
+    });
+    const approve = document.getElementById('btn-approve-plan');
+    if (!approve) return;
+    if (on) {
+      approve.dataset.wasDisabled = approve.disabled ? '1' : '0';
+      approve.disabled = true;
+    } else if (approve.dataset.wasDisabled !== undefined) {
+      approve.disabled = approve.dataset.wasDisabled === '1';
+      delete approve.dataset.wasDisabled;
+    }
+  }
+
+  function setFormatBusy(on) {
+    document.querySelectorAll('.format-use').forEach(btn => {
+      btn.disabled = on;
+    });
+  }
+
+  function setEmptyText(text) {
+    const el = document.querySelector('#empty p');
+    if (el) el.textContent = text;
   }
 
   function showErr(msg) {
+    if (activeSec) {
+      showSectionPatchError(msg);
+      return;
+    }
+    
+    hideTypingIndicator();
+    stopProgressPolling();
+    
+    // Disable any general spinners
+    const btnGen = document.getElementById('btn-gen');
+    if (btnGen) btnGen.disabled = false;
+    const spin = document.getElementById('spin');
+    if (spin) spin.style.display = 'none';
+    const sendIcon = document.querySelector('.send-icon');
+    if (sendIcon) sendIcon.style.display = 'block';
+    
+    const isOffline = msg.toLowerCase().includes('failed to fetch') || 
+                      msg.toLowerCase().includes('network') || 
+                      msg.toLowerCase().includes('server') ||
+                      msg.toLowerCase().includes('localhost');
+                      
+    if (isOffline) {
+      renderApiOfflineCard();
+    } else {
+      renderGenerationFailedCard();
+    }
+    
     const b = document.getElementById('err');
-    b.textContent = 'Error: ' + msg;
-    b.style.display = 'block';
+    if (b) {
+      b.textContent = 'Error: ' + msg;
+      b.style.display = 'block';
+    }
   }
-  function hideErr() { document.getElementById('err').style.display = 'none'; }
+  function hideErr() { 
+    const b = document.getElementById('err'); 
+    if (b) b.style.display = 'none'; 
+  }
   function openTab() {
     if (jobId) window.open(`${API}/v1/infographics/${jobId}/preview`, '_blank');
   }
 
+  function refreshIframe() {
+    // Support both legacy #iframe and the chat preview card's iframe
+    const iframe = document.getElementById('iframe') || document.querySelector('.iframe-container iframe');
+    if (!iframe) return;
+    iframe.src = '';
+    setTimeout(() => { iframe.src = `${API}/v1/infographics/${jobId}/preview`; }, 100);
+  }
+
+  async function refreshProgress() {
+    if (!jobId) return;
+    try {
+      const res = await fetch(`${API}/v1/jobs/${jobId}/progress`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const stageTxt = document.getElementById('stage-txt');
+      if (stageTxt) stageTxt.textContent = data.stage_message || data.current_stage || '';
+      const progressTxt = document.getElementById('progress-txt');
+      if (progressTxt) progressTxt.textContent = `${data.progress || 0}%`;
+    } catch {
+      // Progress is a nice-to-have UI hint.
+    }
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[ch]));
+  }
+
+  function escapeAttr(value) {
+    return escapeHtml(value);
+  }
+
   document.getElementById('prompt').addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') generate();
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      generate();
+    }
   });
+
+  // --- UI REDESIGN ADAPTER ---
+  
+  let lastPrompt = '';
+  let generateStartTime = 0;
+  let progressPollInterval = null;
+  let typingIndicatorEl = null;
+
+  // 1. Textarea auto-resize, send button state
+  const promptEl = document.getElementById('prompt');
+  const sendBtn = document.getElementById('btn-gen');
+  
+  function updateSendBtnState() {
+    const hasText = promptEl.value.trim().length > 0;
+    sendBtn.disabled = !hasText;
+  }
+  
+  promptEl.addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = (this.scrollHeight) + 'px';
+    updateSendBtnState();
+  });
+  
+  updateSendBtnState(); // initial state
+
+  // 2. Custom mode toggle pill
+  const modeBtn = document.getElementById('mode-toggle-btn');
+  if (modeBtn) {
+    modeBtn.addEventListener('click', () => {
+      const isFast = pipelineMode === 'fast';
+      const targetMode = isFast ? 'full' : 'fast';
+      
+      const targetSegBtn = document.querySelector(`.seg-btn[data-mode="${targetMode}"]`);
+      if (targetSegBtn) {
+        targetSegBtn.click();
+      }
+      
+      modeBtn.textContent = targetMode === 'fast' ? 'Fast' : 'Review';
+      modeBtn.className = `mode-toggle ${targetMode}`;
+    });
+  }
+
+  // 3. Auto-submit on suggestion chip click + Staggered delay animation on load
+  function applyStaggeredChips() {
+    document.querySelectorAll('.chips-scroll .pill').forEach((chip, idx) => {
+      chip.style.animation = 'none';
+      chip.offsetHeight; // trigger reflow
+      chip.style.animation = `chipFadeIn 0.3s ease-out forwards`;
+      chip.style.animationDelay = `${idx * 60}ms`;
+      
+      chip.addEventListener('click', () => {
+        promptEl.value = chip.dataset.p;
+        updateSendBtnState();
+        setTimeout(() => {
+          generate();
+        }, 150);
+      });
+    });
+  }
+  applyStaggeredChips();
+
+  // 4. Keyboard viewport overlap adjustment on mobile
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', () => {
+      const footer = document.querySelector('.footer-input-container');
+      if (footer) {
+        const offset = window.innerHeight - window.visualViewport.height;
+        footer.style.bottom = `${offset}px`;
+      }
+    });
+  }
+
+  // --- Chat conversation thread helpers ---
+
+  function scrollThreadToBottom() {
+    const thread = document.getElementById('chat-thread');
+    if (thread) {
+      setTimeout(() => {
+        thread.scrollTo({
+          top: thread.scrollHeight,
+          behavior: 'smooth'
+        });
+      }, 50);
+    }
+  }
+
+  function appendTeacherMessage(text) {
+    const list = document.getElementById('messages-list');
+    if (!list) return;
+    const row = document.createElement('div');
+    row.className = 'message-row teacher-row';
+    row.innerHTML = `
+      <div class="message-bubble teacher-bubble">${escapeHtml(text)}</div>
+      <div class="avatar teacher-avatar">T</div>
+    `;
+    list.appendChild(row);
+    scrollThreadToBottom();
+  }
+
+  function showTypingIndicator() {
+    if (typingIndicatorEl) return;
+    const list = document.getElementById('messages-list');
+    if (!list) return;
+    const row = document.createElement('div');
+    row.className = 'message-row ai-row typing-row';
+    row.innerHTML = `
+      <div class="message-bubble ai-bubble typing-bubble">
+        <div class="typing-indicator">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+    `;
+    list.appendChild(row);
+    typingIndicatorEl = row;
+    scrollThreadToBottom();
+  }
+
+  function hideTypingIndicator() {
+    if (typingIndicatorEl) {
+      typingIndicatorEl.remove();
+      typingIndicatorEl = null;
+    }
+  }
+
+  function appendAiMessage(text) {
+    const list = document.getElementById('messages-list');
+    if (!list) return;
+    const row = document.createElement('div');
+    row.className = 'message-row ai-row';
+    row.innerHTML = `
+      <div class="message-bubble ai-bubble">${text}</div>
+    `;
+    list.appendChild(row);
+    scrollThreadToBottom();
+  }
+
+  // --- Fullscreen Overlay Actions ---
+
+  function openFullscreenOverlay() {
+    if (!jobId) return;
+    const overlay = document.getElementById('fs-overlay');
+    const iframe = document.getElementById('fs-iframe');
+    iframe.src = `${API}/v1/infographics/${jobId}/preview`;
+    overlay.style.display = 'flex';
+  }
+
+  function closeFullscreenOverlay() {
+    const overlay = document.getElementById('fs-overlay');
+    const iframe = document.getElementById('fs-iframe');
+    iframe.src = '';
+    overlay.style.display = 'none';
+  }
+
+  // --- Floating Section Editor Toggle ---
+
+  function toggleFloatingEditor(expanded) {
+    const pill = document.getElementById('floating-editor-pill');
+    const card = document.getElementById('floating-editor-card');
+    if (expanded) {
+      pill.style.display = 'none';
+      card.style.display = 'flex';
+      setTimeout(() => {
+        const firstBtn = card.querySelector('.sec-btn');
+        if (firstBtn) firstBtn.click();
+      }, 50);
+    } else {
+      card.style.display = 'none';
+      pill.style.display = 'flex';
+    }
+  }
+
+  // --- Feedback Actions ---
+
+  function handleFeedback(looksGood, element) {
+    const footer = element.closest('.preview-card-footer');
+    const goodBtn = footer.querySelector('.feedback-btn:first-child');
+    const badBtn = footer.querySelector('.feedback-btn:last-child');
+    
+    goodBtn.classList.remove('active-good');
+    badBtn.classList.remove('active-bad');
+    
+    if (looksGood) {
+      element.classList.add('active-good');
+    } else {
+      element.classList.add('active-bad');
+    }
+  }
+
+  // --- Export Action ---
+
+  function exportInfographic() {
+    if (!jobId) return;
+    const a = document.createElement('a');
+    a.href = `${API}/v1/infographics/${jobId}/preview`;
+    a.download = `infographic-${jobId}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  // --- Inline Section Patch Error Handler (Auto-dismisses in 4s) ---
+
+  function showSectionPatchError(msg) {
+    const textarea = document.getElementById('patch-text');
+    if (!textarea) return;
+    
+    const oldErr = document.getElementById('section-patch-error');
+    if (oldErr) oldErr.remove();
+    
+    const errDiv = document.createElement('div');
+    errDiv.id = 'section-patch-error';
+    errDiv.className = 'patch-error-text';
+    errDiv.textContent = msg;
+    
+    textarea.parentNode.insertBefore(errDiv, textarea.nextSibling);
+    
+    setTimeout(() => {
+      errDiv.style.opacity = '0';
+      errDiv.style.transition = 'opacity 0.3s ease-out';
+      setTimeout(() => errDiv.remove(), 300);
+    }, 4000);
+  }
+
+  // --- Helpers ---
+  function formatType(type) {
+    if (!type) return '';
+    return type.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  }
+
+  // --- Premium Inline Chat Cards HTML Generators ---
+
+  function generateContentPlanCardHtml(plan) {
+    const sections = plan.sections || [];
+    if (sections.length === 0) {
+      return `
+        <div class="glass-chat-card">
+          <div class="chat-card-title">📋 Content Plan</div>
+          <div style="color: var(--text-sub); font-size: 13px; text-align: center; padding: 20px 0;">No sections generated. Try a more specific prompt.</div>
+        </div>
+      `;
+    }
+
+    const approvedCount = sections.filter(s => s.approved).length;
+    const totalCount = sections.length;
+    const allApproved = plan.approved;
+    
+    let rowsHtml = sections.map((section, idx) => {
+      const isApproved = section.approved;
+      
+      let actionsHtml = '';
+      if (isApproved) {
+        actionsHtml = `
+          <span class="section-approved-mark">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Approved
+          </span>
+        `;
+      } else {
+        actionsHtml = `
+          <div class="section-actions">
+            <button type="button" class="chat-btn-pill approve" onclick="reviewSectionChat('${escapeAttr(section.section_id)}', 'approve', this)">Approve ✓</button>
+            <button type="button" class="chat-btn-pill" onclick="reviewSectionChat('${escapeAttr(section.section_id)}', 'simplify', this)">Simplify</button>
+            <button type="button" class="chat-btn-pill" onclick="reviewSectionChat('${escapeAttr(section.section_id)}', 'expand', this)">Expand</button>
+            <button type="button" class="chat-btn-pill" onclick="reviewSectionChat('${escapeAttr(section.section_id)}', 'regenerate', this)">Regenerate</button>
+            <button type="button" class="chat-btn-pill danger" onclick="reviewSectionChat('${escapeAttr(section.section_id)}', 'remove', this)">Remove</button>
+          </div>
+        `;
+      }
+      
+      return `
+        <div class="section-row ${isApproved ? 'approved' : ''}">
+          <div class="section-left">
+            <div class="section-header-row">
+              <div class="section-dot"></div>
+              <div class="section-title">${escapeHtml(section.title)}</div>
+            </div>
+            <div class="section-purpose">${escapeHtml(section.teaching_purpose || section.visual_hint || '')}</div>
+          </div>
+          ${actionsHtml}
+        </div>
+      `;
+    }).join('');
+    
+    let approveAllButtonHtml = '';
+    if (!allApproved) {
+      approveAllButtonHtml = `
+        <button type="button" class="chat-btn-primary" onclick="approveContentPlanChat(this)">Approve All →</button>
+      `;
+    }
+    
+    return `
+      <div class="glass-chat-card">
+        <div class="chat-card-title">📋 Content Plan</div>
+        <div class="chat-card-subtitle">${approvedCount}/${totalCount} sections ready to review</div>
+        <div style="display: flex; flex-direction: column;">
+          ${rowsHtml}
+        </div>
+        ${approveAllButtonHtml}
+      </div>
+    `;
+  }
+
+  function generateVisualFormatCardHtml(selection) {
+    const options = selection?.options || [];
+    if (options.length === 0) {
+      return `
+        <div class="glass-chat-card">
+          <div class="chat-card-title">🎨 Visual Format Options</div>
+          <div style="text-align: center; padding: 20px 0;">
+            <div style="color: var(--text-sub); font-size: 13px; margin-bottom: 12px;">Could not generate format options. Tap to retry.</div>
+            <button type="button" class="error-card-btn" onclick="retryLoadVisualFormats(this)">Retry</button>
+          </div>
+        </div>
+      `;
+    }
+    
+    let optionsHtml = options.map(option => {
+      const recommended = option.recommended;
+      const recBadge = recommended ? `<span class="format-option-badge">Recommended</span>` : '';
+      const borderClass = recommended ? 'recommended' : '';
+      
+      const tags = [
+        option.infographic_type,
+        option.type_category,
+        option.render_path,
+        option.visual_style?.density,
+      ].filter(Boolean).map(tag =>
+        `<span class="format-option-chip">${escapeHtml(String(tag).replace(/_/g, ' '))}</span>`
+      ).join('');
+      
+      return `
+        <div class="format-option-card ${borderClass}">
+          <div class="format-option-header">
+            <div class="format-option-name">${escapeHtml(option.title)}</div>
+            ${recBadge}
+          </div>
+          <div class="format-option-reason">${escapeHtml(option.reason || option.preview_hint || '')}</div>
+          <div class="format-option-chips">${tags}</div>
+          <button type="button" class="format-option-action" onclick="selectVisualFormatChat('${escapeAttr(option.option_id)}', this)">Use This Format →</button>
+        </div>
+      `;
+    }).join('');
+    
+    return `
+      <div class="glass-chat-card">
+        <div class="chat-card-title">🎨 Visual Format Options</div>
+        <div class="format-options-container">
+          ${optionsHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  function getStageState(stageKey, currentStage, progress) {
+    const stagesOrder = ['planning', 'content_plan', 'format_selection', 'rendering', 'quality', 'ready', 'failed'];
+    const currentIdx = stagesOrder.indexOf(currentStage);
+    
+    const stageMappings = {
+      'spec': 'planning',
+      'layout': 'content_plan',
+      'render': 'format_selection',
+      'quality': 'rendering',
+      'finalise': 'quality'
+    };
+    
+    const stepTargetStage = stageMappings[stageKey];
+    const stepTargetIdx = stagesOrder.indexOf(stepTargetStage);
+    
+    if (currentStage === 'ready' || progress === 100) {
+      return 'done';
+    }
+    if (currentStage === 'failed') {
+      return 'failed';
+    }
+    
+    if (currentStage === stepTargetStage) {
+      return 'active';
+    } else if (currentIdx > stepTargetIdx) {
+      return 'done';
+    } else {
+      return 'pending';
+    }
+  }
+
+  function generateProgressCardHtml(data) {
+    const progress = data?.progress || 0;
+    const currentStage = data?.current_stage || 'idle';
+    
+    const steps = [
+      { id: 'spec', label: 'Locking spec' },
+      { id: 'layout', label: 'Planning layout' },
+      { id: 'render', label: 'Rendering sections' },
+      { id: 'quality', label: 'Quality check' },
+      { id: 'finalise', label: 'Finalising' }
+    ];
+    
+    let stepsHtml = steps.map((step) => {
+      const state = getStageState(step.id, currentStage, progress);
+      
+      let icon = '';
+      if (state === 'done') {
+        icon = `<div class="progress-step-icon done">✓</div>`;
+      } else if (state === 'active') {
+        icon = `<div class="progress-step-icon active"></div>`;
+      } else {
+        icon = `<div class="progress-step-icon pending"></div>`;
+      }
+      
+      return `
+        <div class="progress-step-item ${state}">
+          ${icon}
+          <span class="progress-step-label">${step.label}</span>
+        </div>
+      `;
+    }).join('');
+    
+    return `
+      <div class="glass-chat-card" id="chat-progress-card-inner">
+        <div class="chat-card-title" id="chat-progress-title">⚡ Generation Progress</div>
+        <div class="progress-steps-list">
+          ${stepsHtml}
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="chat-progress-bar-fill" style="width: ${progress}%;"></div>
+        </div>
+        <div id="chat-progress-quality-placeholder"></div>
+      </div>
+    `;
+  }
+
+  function generatePreviewCardHtml(data) {
+    const title = escapeHtml(data.spec?.title || data.teacher_payload?.topic || 'Infographic');
+    const type = escapeHtml(formatType(data.spec?.infographic_type || 'Diagram'));
+    const score = Math.round((data.quality?.score || 0.94) * 100);
+    const passed = data.quality?.passed;
+    
+    const badgeClass = passed ? 'passed' : 'failed-amber';
+    const passedText = passed ? 'Passed' : 'Review needed';
+    const scoreText = passed ? `${score}/100 · Passed` : `⚠️ ${score}/100 · ${passedText}`;
+    
+    const renderPath = String(data.spec?.render_path || 'renderer');
+    const rendererText = renderPath.includes('llm') ? 'LLM Renderer' : 'Static Renderer';
+    const rendererClass = renderPath.includes('llm') ? 'rb-llm' : 'rb-static';
+    
+    return `
+      <div class="glass-chat-card infographic-preview-card">
+        <!-- Top Toolbar Row -->
+        <div class="preview-card-toolbar">
+          <div class="toolbar-left">
+            <span class="preview-title" title="${title}">${title}</span>
+            <span class="type-chip">${type}</span>
+            <span id="renderer-badge" class="${rendererClass}">${rendererText}</span>
+          </div>
+          <div class="toolbar-right">
+            <button type="button" class="toolbar-btn" onclick="openFullscreenOverlay()">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              Expand
+            </button>
+            <button type="button" class="toolbar-btn" id="btn-open" onclick="openTab()">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+              Open
+            </button>
+            <button type="button" class="toolbar-btn" onclick="exportInfographic()">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Export
+            </button>
+          </div>
+        </div>
+        
+        <!-- Below toolbar: iframe preview -->
+        <div class="iframe-container">
+          <iframe id="iframe" sandbox="allow-scripts" src="${API}/v1/infographics/${data.job_id}/preview"></iframe>
+        </div>
+        
+        <!-- Bottom toolbar row -->
+        <div class="preview-card-footer">
+          <div class="footer-left">
+            <span class="quality-badge ${badgeClass}">${scoreText}</span>
+          </div>
+          <div class="footer-right">
+            <button type="button" class="feedback-btn" onclick="handleFeedback(true, this)">👍 Looks good</button>
+            <button type="button" class="feedback-btn" onclick="handleFeedback(false, this)">👎 Not quite</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // --- Inline Review Card Button Actions (With Animations & Spinners) ---
+
+  async function reviewSectionChat(sectionId, action, buttonEl) {
+    const row = buttonEl.closest('.section-row');
+    if (action === 'remove' && row) {
+      row.classList.add('fade-out');
+      await new Promise(r => setTimeout(r, 300));
+    } else if (row) {
+      const actionDiv = row.querySelector('.section-actions');
+      if (actionDiv) {
+        actionDiv.innerHTML = `<div class="spin" style="width:16px; height:16px; border-width:2px; border-top-color:#fff;"></div>`;
+      }
+    }
+    
+    await reviewSection(sectionId, action);
+  }
+
+  async function approveContentPlanChat(buttonEl) {
+    buttonEl.disabled = true;
+    buttonEl.innerHTML = `<div class="spin" style="display:inline-block; margin-right:6px; width:12px; height:12px; border-width:2px; border-top-color:#fff;"></div> Approving...`;
+    
+    await approveContentPlan();
+  }
+
+  async function selectVisualFormatChat(optionId, buttonEl) {
+    document.querySelectorAll('.format-option-action').forEach(btn => {
+      btn.disabled = true;
+      if (btn === buttonEl) {
+        btn.innerHTML = `<div class="spin" style="display:inline-block; margin-right:6px; width:12px; height:12px; border-width:2px; border-top-color:#fff;"></div> Selection Loading...`;
+      } else {
+        btn.textContent = 'Muted';
+        btn.style.opacity = '0.5';
+      }
+    });
+    
+    await selectVisualFormat(optionId);
+  }
+
+  async function retryLoadVisualFormats(buttonEl) {
+    buttonEl.disabled = true;
+    buttonEl.textContent = 'Retrying...';
+    await loadVisualFormats();
+  }
+
+  // --- Dynamic Retry Action Handlers ---
+
+  async function resubmitLastPrompt() {
+    if (!lastPrompt) return;
+    promptEl.value = lastPrompt;
+    updateSendBtnState();
+    generate();
+  }
+
+  async function retryLastAction() {
+    await checkHealth();
+    resubmitLastPrompt();
+  }
+
+  // --- Intercept Pipeline Rendering to Append and Update Chat Cards ---
+
+  const origRenderContentPlan = renderContentPlan;
+  renderContentPlan = function(plan) {
+    origRenderContentPlan(plan);
+    
+    let container = document.getElementById('chat-content-plan-container');
+    if (!container) {
+      const list = document.getElementById('messages-list');
+      const row = document.createElement('div');
+      row.className = 'message-row ai-row';
+      row.id = 'chat-content-plan-bubble';
+      row.innerHTML = `<div class="ai-bubble" style="width: 100%; max-width: 100%;" id="chat-content-plan-container"></div>`;
+      list.appendChild(row);
+      container = document.getElementById('chat-content-plan-container');
+    }
+    
+    container.innerHTML = generateContentPlanCardHtml(plan);
+    scrollThreadToBottom();
+  };
+
+  const origRenderVisualFormats = renderVisualFormats;
+  renderVisualFormats = function(selection) {
+    origRenderVisualFormats(selection);
+    
+    let container = document.getElementById('chat-format-selection-container');
+    if (!container) {
+      const list = document.getElementById('messages-list');
+      const row = document.createElement('div');
+      row.className = 'message-row ai-row';
+      row.id = 'chat-format-selection-bubble';
+      row.innerHTML = `<div class="ai-bubble" style="width: 100%; max-width: 100%;" id="chat-format-selection-container"></div>`;
+      list.appendChild(row);
+      container = document.getElementById('chat-format-selection-container');
+    }
+    
+    container.innerHTML = `
+      <div style="margin-bottom: 8px; font-weight: 500;">I've picked the best formats for this topic 👇</div>
+      ${generateVisualFormatCardHtml(selection)}
+    `;
+    scrollThreadToBottom();
+  };
+
+  // --- Visual Format Selection Hook ---
+  
+  const origSelectVisualFormat = selectVisualFormat;
+  selectVisualFormat = async function(optionId) {
+    let progressBubble = document.getElementById('chat-progress-bubble');
+    if (!progressBubble) {
+      const list = document.getElementById('messages-list');
+      const row = document.createElement('div');
+      row.className = 'message-row ai-row';
+      row.id = 'chat-progress-bubble';
+      row.innerHTML = `<div class="ai-bubble" style="width: 100%; max-width: 100%;" id="chat-progress-container"></div>`;
+      list.appendChild(row);
+    }
+    
+    const container = document.getElementById('chat-progress-container');
+    container.innerHTML = generateProgressCardHtml({ progress: 0, current_stage: 'planning' });
+    scrollThreadToBottom();
+    
+    startProgressPolling();
+    
+    return origSelectVisualFormat(optionId);
+  };
+
+  function startProgressPolling() {
+    if (progressPollInterval) return;
+    progressPollInterval = setInterval(async () => {
+      if (!jobId) return;
+      try {
+        const res = await fetch(`${API}/v1/jobs/${jobId}/progress`);
+        if (!res.ok) return;
+        const data = await res.json();
+        
+        const container = document.getElementById('chat-progress-container');
+        if (container) {
+          container.innerHTML = generateProgressCardHtml(data);
+        }
+        
+        const isDone = data.current_stage === 'ready' || data.status === 'completed';
+        const isFailed = data.status === 'failed' || data.current_stage === 'failed';
+        
+        if (isDone || isFailed) {
+          stopProgressPolling();
+          if (isFailed) {
+            renderGenerationFailedCard();
+          } else if (isDone) {
+            // Fetch the full infographic record to get spec/quality details for the preview card
+            try {
+              const infoRes = await fetch(`${API}/v1/infographics/${jobId}`);
+              const infoData = infoRes.ok ? await infoRes.json() : { job_id: jobId };
+              renderFinalPreviewCard(infoData);
+              loadSections(jobId);
+            } catch {
+              // Fallback: show preview with just job_id
+              renderFinalPreviewCard({ job_id: jobId });
+              loadSections(jobId);
+            }
+          }
+        }
+      } catch (e) {
+        console.warn("Error polling progress", e);
+      }
+    }, 1500);
+  }
+  
+  function stopProgressPolling() {
+    if (progressPollInterval) {
+      clearInterval(progressPollInterval);
+      progressPollInterval = null;
+    }
+  }
+
+  // --- Empty Sections Array List Interception ---
+
+  const origLoadSections = loadSections;
+  loadSections = async function(jid) {
+    await origLoadSections(jid);
+    const list = document.getElementById('section-list');
+    if (list && list.children.length === 0) {
+      list.innerHTML = `<div class="no-sections-text" style="color: var(--text-sub); font-size: 12px; text-align: center; padding: 24px 0;">No editable sections found</div>`;
+    }
+  };
+
+  // --- Fast Mode Flow Progress card animator ---
+
+  async function simulateFastProgress(data, list) {
+    let progressBubble = document.getElementById('chat-progress-bubble');
+    if (!progressBubble) {
+      const row = document.createElement('div');
+      row.className = 'message-row ai-row';
+      row.id = 'chat-progress-bubble';
+      row.innerHTML = `<div class="ai-bubble" style="width: 100%; max-width: 100%;" id="chat-progress-container"></div>`;
+      list.appendChild(row);
+      progressBubble = document.getElementById('chat-progress-bubble');
+    }
+    
+    const container = document.getElementById('chat-progress-container');
+    const stages = ['planning', 'content_plan', 'format_selection', 'rendering', 'quality', 'ready'];
+    
+    for (let i = 0; i < stages.length; i++) {
+      const pct = Math.round((i / (stages.length - 1)) * 100);
+      container.innerHTML = generateProgressCardHtml({
+        progress: pct,
+        current_stage: stages[i]
+      });
+      scrollThreadToBottom();
+      await new Promise(r => setTimeout(r, 400));
+    }
+    
+    renderFinalPreviewCard(data);
+  }
+
+  function renderFinalPreviewCard(data) {
+    // Normalize both CreateInfographicResponse and JobRecord formats
+    // JobRecord has spec_json (string), quality_score/quality_passed (flat)
+    // CreateInfographicResponse has spec (object), quality (object)
+    let normalized = { ...data };
+    if (!normalized.spec && normalized.spec_json) {
+      try { normalized.spec = JSON.parse(normalized.spec_json); } catch {}
+    }
+    if (!normalized.quality && (normalized.quality_score != null || normalized.quality_passed != null)) {
+      normalized.quality = {
+        score: normalized.quality_score ?? 0.94,
+        passed: normalized.quality_passed ?? true,
+      };
+    }
+
+    let previewBubble = document.getElementById('chat-preview-bubble');
+    if (!previewBubble) {
+      const list = document.getElementById('messages-list');
+      const row = document.createElement('div');
+      row.className = 'message-row ai-row';
+      row.id = 'chat-preview-bubble';
+      row.innerHTML = `<div class="ai-bubble" style="width: 100%; max-width: 100%;" id="chat-preview-container"></div>`;
+      list.appendChild(row);
+      previewBubble = document.getElementById('chat-preview-bubble');
+    }
+    
+    const previewContainer = document.getElementById('chat-preview-container');
+    if (previewContainer) {
+      previewContainer.innerHTML = `
+        <div style="margin-bottom: 8px; font-weight: 500;">Your infographic is ready ✨</div>
+        ${generatePreviewCardHtml(normalized)}
+      `;
+    }
+    
+    const editorContainer = document.getElementById('floating-editor-container');
+    if (editorContainer) {
+      editorContainer.style.display = 'flex';
+      toggleFloatingEditor(false);
+    }
+    
+    promptEl.placeholder = "Ask me to adjust, simplify, or regenerate…";
+    scrollThreadToBottom();
+  }
+
+  // --- Intercept generate() call to active workspace layout ---
+
+  const origRenderResults = renderResults;
+  renderResults = function(data) {
+    origRenderResults(data);
+    
+    // In addition, render final preview card in chat if output_path is ready
+    if (data.output_path) {
+      stopProgressPolling();
+      renderFinalPreviewCard(data);
+    }
+  };
+
+  const origRefreshProgress = refreshProgress;
+  refreshProgress = async function() {
+    await origRefreshProgress();
+    if (!jobId) return;
+    try {
+      const res = await fetch(`${API}/v1/jobs/${jobId}/progress`);
+      if (!res.ok) return;
+      const data = await res.json();
+      
+      const container = document.getElementById('chat-progress-container');
+      if (container) {
+        container.innerHTML = generateProgressCardHtml(data);
+      }
+    } catch (e) {}
+  };
+
+  const origSetLoading = setLoading;
+  setLoading = function(on) {
+    const sendIcon = document.querySelector('.send-icon');
+    const spinner = document.getElementById('spin');
+    if (sendIcon) sendIcon.style.display = on ? 'none' : 'block';
+    if (spinner) spinner.style.display = on ? 'block' : 'none';
+    origSetLoading(on);
+  };
+
+  // Rewrite generate() to be robust, clean, and bug-free
+  generate = async function() {
+    const promptText = promptEl.value.trim();
+    if (!promptText) return; // Silent return since sendBtn is disabled when empty
+    
+    lastPrompt = promptText;
+    generateStartTime = Date.now();
+    
+    // Clear input bar immediately for chat responsiveness
+    promptEl.value = '';
+    promptEl.style.height = 'auto';
+    updateSendBtnState();
+    
+    // Hide floating editor
+    const editorContainer = document.getElementById('floating-editor-container');
+    if (editorContainer) {
+      editorContainer.style.display = 'none';
+      toggleFloatingEditor(false);
+    }
+    
+    // Active chat mode layout
+    document.body.classList.add('generation-active');
+    
+    const list = document.getElementById('messages-list');
+    if (list) list.innerHTML = '';
+    
+    // Show user message and typing indicator
+    appendTeacherMessage(promptText);
+    showTypingIndicator();
+    
+    setLoading(true);
+    hideErr();
+    reset(); // Clear iframe, reset jobId, etc.
+    
+    try {
+      const body = pipelineMode === 'full'
+        ? { teacher_payload: { topic: promptText, pipeline_mode: 'full', source_prompt: promptText } }
+        : { prompt: promptText };
+        
+      const res = await fetch(`${API}/v1/infographics`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      
+      if (!res.ok) {
+        const e = await res.json().catch(() => ({}));
+        throw new Error(e.detail || `Server error ${res.status}`);
+      }
+      
+      const data = await res.json();
+      
+      // typing indicator minimum 600ms buffer
+      const elapsed = Date.now() - generateStartTime;
+      const delay = Math.max(0, 600 - elapsed);
+      if (delay > 0) {
+        await new Promise(r => setTimeout(r, delay));
+      }
+      
+      hideTypingIndicator();
+      setLoading(false);
+      
+      // Render results
+      jobId = data.job_id;
+      const jidEl = document.getElementById('jid');
+      if (jidEl) jidEl.textContent = data.job_id || '-';
+      
+      if (data.output_path) {
+        // Synchronous output ready (fast mode or instant full mode)
+        await simulateFastProgress(data, list);
+        loadSections(data.job_id);
+      } else if (data.status === 'reviewing' && data.content_plan) {
+        // Full mode — show content plan for teacher review
+        appendAiMessage(`<div style="margin-bottom:8px; font-size:13px; color: var(--text-sub);">I've outlined your infographic content below. Review and approve each section, then we'll pick a visual format.</div>`);
+        renderContentPlan(data.content_plan);
+      } else {
+        // Async generation in progress — start polling
+        const progressRow = document.createElement('div');
+        progressRow.className = 'message-row ai-row';
+        progressRow.id = 'chat-progress-bubble';
+        progressRow.innerHTML = `<div class="ai-bubble" style="width: 100%; max-width: 100%;" id="chat-progress-container">${generateProgressCardHtml({ progress: 5, current_stage: 'planning' })}</div>`;
+        list.appendChild(progressRow);
+        scrollThreadToBottom();
+        startProgressPolling();
+      }
+      
+      refreshProgress();
+    } catch (e) {
+      setLoading(false);
+      showErr(e.message || 'Network error - is the server running?');
+    }
+  };
+
+  // --- Inline section patch warnings & errors handler ---
+  
+  function renderApiOfflineCard() {
+    const list = document.getElementById('messages-list');
+    if (!list) return;
+    const row = document.createElement('div');
+    row.className = 'message-row ai-row';
+    row.innerHTML = `
+      <div class="message-bubble ai-bubble" style="width: 100%; max-width: 100%;">
+        <div class="glass-chat-card error-card">
+          <div class="error-card-title">⚠️ Cannot reach the server</div>
+          <div class="error-card-text">Make sure the backend is running on localhost:8000.</div>
+          <button type="button" class="error-card-btn" onclick="retryLastAction()">Retry</button>
+        </div>
+      </div>
+    `;
+    list.appendChild(row);
+    scrollThreadToBottom();
+  }
+
+  function renderGenerationFailedCard() {
+    const list = document.getElementById('messages-list');
+    if (!list) return;
+    const row = document.createElement('div');
+    row.className = 'message-row ai-row';
+    row.innerHTML = `
+      <div class="message-bubble ai-bubble" style="width: 100%; max-width: 100%;">
+        <div class="glass-chat-card error-card">
+          <div class="error-card-title">⚠️ Generation Failed</div>
+          <div class="error-card-text">Something went wrong generating this infographic. Try rephrasing your prompt.</div>
+          <button type="button" class="error-card-btn" onclick="resubmitLastPrompt()">Try again</button>
+        </div>
+      </div>
+    `;
+    list.appendChild(row);
+    scrollThreadToBottom();
+  }
 </script>
 </body>
 </html>

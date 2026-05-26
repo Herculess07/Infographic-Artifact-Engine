@@ -8,12 +8,11 @@ wheels/
 
 # Virtual environments
 .venv
-.env.*
+.env.local
 
 docs/
 cosmicq-python-ai-context.txt
 # Local/generated files
 .DS_Store
-output/
 data/*.db
 cosmicq-artifact-engine-ai-context.txt

@@ -11,3 +11,14 @@ class JobStatus(StrEnum):
     REVIEWING = "reviewing"
     COMPLETED = "completed"
     FAILED = "failed"
+
+
+class JobStage(StrEnum):
+    # More detailed UI-facing stage inside a job status.
+    PLANNING = "planning"
+    CONTENT_REVIEW = "content_review"
+    FORMAT_SELECTION = "format_selection"
+    RENDERING = "rendering"
+    QUALITY = "quality"
+    READY = "ready"
+    FAILED = "failed"

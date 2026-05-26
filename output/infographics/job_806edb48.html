@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Water Cycle</title>
+<style>
+:root {
+  --primary: hsl(170,75%,38%);
+  --secondary: hsl(170,65%,50%);
+  --accent: hsl(320,65%,45%);
+  --node-bg: hsl(170,35%,95%);
+  --node-border: hsl(170,65%,55%);
+  --bg: hsl(170,20%,97%);
+  --title: hsl(170,30%,15%);
+  --text: hsl(170,15%,25%);
+  --fact-bg: hsl(320,40%,96%);
+  --fact-border: hsl(320,55%,60%);
+  --badge-shadow: hsla(170,50%,45%,0.30);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; min-height: 100vh; }
+header { background: var(--primary); color: #fff; text-align: center; padding: 18px 16px 14px; }
+header h1 { font-size: 2rem; font-weight: 800; letter-spacing: 0.5px; }
+header p { font-size: 0.95rem; opacity: 0.88; margin-top: 4px; }
+.main { max-width: 860px; margin: 0 auto; padding: 20px 16px 10px; }
+.section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--secondary); margin-bottom: 6px; }
+.diagram-wrap { display: flex; justify-content: center; }
+svg.cycle { width: 100%; max-width: 500px; height: auto; overflow: visible; }
+.node-fo { overflow: visible; }
+.node-box {
+  width: 120px; height: 120px;
+  background: var(--node-bg);
+  border: 2.5px solid var(--node-border);
+  border-radius: 50%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  box-shadow: 0 4px 14px var(--badge-shadow);
+  text-align: center; padding: 10px;
+  cursor: default;
+}
+.node-icon { font-size: 2rem; line-height: 1; margin-bottom: 4px; }
+.node-title { font-size: 0.92rem; font-weight: 800; color: var(--primary); }
+.node-sub { font-size: 0.72rem; color: var(--text); margin-top: 3px; line-height: 1.3; }
+.descriptions { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 4px; }
+.desc-card {
+  background: #fff;
+  border-left: 4px solid var(--secondary);
+  border-radius: 8px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 8px var(--badge-shadow);
+}
+.desc-card h3 { font-size: 0.88rem; font-weight: 800; color: var(--primary); margin-bottom: 5px; }
+.desc-card p { font-size: 0.82rem; line-height: 1.55; color: var(--text); }
+.facts-section { margin-top: 18px; }
+.facts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.fact-card {
+  background: var(--fact-bg);
+  border-left: 4px solid var(--fact-border);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-size: 0.82rem; line-height: 1.55; color: var(--text);
+}
+.fact-card:last-child { grid-column: 1 / -1; }
+.example-panel {
+  margin-top: 18px;
+  background: linear-gradient(135deg, hsl(200,80%,93%), hsl(170,60%,92%));
+  border: 2px solid var(--secondary);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.example-icon { font-size: 2.2rem; flex-shrink: 0; }
+.example-text h3 { font-size: 0.88rem; font-weight: 800; color: var(--primary); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.8px; }
+.example-text p { font-size: 0.88rem; line-height: 1.6; color: var(--title); }
+footer { text-align: center; padding: 14px; font-size: 0.72rem; color: var(--secondary); border-top: 1px solid var(--node-border); margin-top: 18px; }
+@media (max-width: 600px) {
+  header h1 { font-size: 1.4rem; }
+  .descriptions { grid-template-columns: 1fr; }
+  .facts-grid { grid-template-columns: 1fr; }
+  .fact-card:last-child { grid-column: 1; }
+}
+@media (max-width: 375px) {
+  body { font-size: 14px; }
+  .node-title { font-size: 0.82rem; }
+  .node-sub { font-size: 0.68rem; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌊 The Water Cycle</h1>
+  <p>Science · Nature's Endless Journey of Water</p>
+</header>
+<div class="main">
+  <div class="section-label">Cycle Diagram</div>
+  <div class="diagram-wrap">
+    <svg class="cycle" viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="hsl(170,65%,50%)"/>
+        </marker>
+      </defs>
+      <!-- Background sky gradient -->
+      <ellipse cx="250" cy="210" rx="220" ry="185" fill="hsl(200,60%,96%)" opacity="0.5"/>
+      <!-- Sun icon near Evaporation -->
+      <g transform="translate(78,295)">
+        <circle cx="0" cy="0" r="18" fill="hsl(45,95%,60%)" opacity="0.9"/>
+        <g stroke="hsl(40,90%,55%)" stroke-width="2.5" stroke-linecap="round">
+          <line x1="0" y1="-24" x2="0" y2="-28"/>
+          <line x1="0" y1="24" x2="0" y2="28"/>
+          <line x1="24" y1="0" x2="28" y2="0"/>
+          <line x1="-24" y1="0" x2="-28" y2="0"/>
+          <line x1="17" y1="-17" x2="20" y2="-20"/>
+          <line x1="-17" y1="-17" x2="-20" y2="-20"/>
+          <line x1="17" y1="17" x2="20" y2="20"/>
+          <line x1="-17" y1="17" x2="-20" y2="20"/>
+        </g>
+      </g>
+      <!-- Cloud icon near Condensation -->
+      <g transform="translate(250,48)" fill="hsl(210,40%,88%)">
+        <ellipse cx="0" cy="8" rx="28" ry="14"/>
+        <ellipse cx="-14" cy="12" rx="16" ry="11"/>
+        <ellipse cx="14" cy="12" rx="16" ry="11"/>
+        <ellipse cx="0" cy="18" rx="26" ry="10"/>
+      </g>
+      <!-- Rain drops near Precipitation -->
+      <g fill="hsl(210,75%,55%)" opacity="0.85">
+        <ellipse cx="395" cy="305" rx="3.5" ry="5.5"/>
+        <ellipse cx="408" cy="318" rx="3.5" ry="5.5"/>
+        <ellipse cx="421" cy="305" rx="3.5" ry="5.5"/>
+        <ellipse cx="414" cy="293" rx="3" ry="4.5"/>
+        <ellipse cx="400" cy="325" rx="3" ry="4.5"/>
+      </g>
+      <!-- Curved arrows -->
+      <!-- Evaporation(120,310) → Condensation(250,100) -->
+      <path d="M 168 265 Q 140 160 215 118" fill="none" stroke="var(--secondary)" stroke-width="2.8" stroke-dasharray="0" marker-end="url(#arr)"/>
+      <!-- Condensation(250,100) → Precipitation(380,310) -->
+      <path d="M 305 125 Q 380 160 352 262" fill="none" stroke="var(--secondary)" stroke-width="2.8" marker-end="url(#arr)"/>
+      <!-- Precipitation(380,310) → Evaporation(120,310) -->
+      <path d="M 320 355 Q 250 410 182 355" fill="none" stroke="var(--secondary)" stroke-width="2.8" marker-end="url(#arr)"/>
+      <!-- Arrow labels -->
+      <text x="148" y="192" font-size="11" fill="var(--primary)" font-weight="700" transform="rotate(-55,148,192)">Rises up</text>
+      <text x="354" y="192" font-size="11" fill="var(--primary)" font-weight="700" transform="rotate(55,354,192)">Falls down</text>
+      <text x="250" y="408" font-size="11" fill="var(--primary)" font-weight="700" text-anchor="middle">Flows back</text>
+
+      <!-- §node-1§ -->
+      <foreignObject x="60" y="250" width="120" height="120" class="node-fo" data-section-id="node-1" data-editable="true">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="node-box">
+          <div class="node-icon">☀️</div>
+          <div class="node-title">Evaporation</div>
+          <div class="node-sub">Water → vapor<br>via Sun's heat</div>
+        </div>
+      </foreignObject>
+      <!-- §/node-1§ -->
+
+      <!-- §node-2§ -->
+      <foreignObject x="190" y="40" width="120" height="120" class="node-fo" data-section-id="node-2" data-editable="true">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="node-box">
+          <div class="node-icon">☁️</div>
+          <div class="node-title">Condensation</div>
+          <div class="node-sub">Vapor cools &amp;<br>forms clouds</div>
+        </div>
+      </foreignObject>
+      <!-- §/node-2§ -->
+
+      <!-- §node-3§ -->
+      <foreignObject x="320" y="250" width="120" height="120" class="node-fo" data-section-id="node-3" data-editable="true">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="node-box">
+          <div class="node-icon">🌧️</div>
+          <div class="node-title">Precipitation</div>
+          <div class="node-sub">Rain, snow &amp;<br>hail fall down</div>
+        </div>
+      </foreignObject>
+      <!-- §/node-3§ -->
+    </svg>
+  </div>
+
+  <!-- Stage Labels & Descriptions -->
+  <div class="section-label" style="margin-top:16px">Stage Labels &amp; Descriptions</div>
+  <div class="descriptions">
+    <!-- §label-1§ -->
+    <div class="desc-card" data-section-id="label-1" data-editable="true">
+      <h3>☀️ Evaporation</h3>
+      <p>Heat from the Sun turns liquid water from oceans, lakes, and rivers into water vapor that rises into the atmosphere.</p>
+    </div>
+    <!-- §/label-1§ -->
+    <!-- §label-2§ -->
+    <div class="desc-card" data-section-id="label-2" data-editable="true">
+      <h3>☁️ Condensation</h3>
+      <p>As water vapor rises and cools, it condenses into tiny droplets that form clouds and fog.</p>
+    </div>
+    <!-- §/label-2§ -->
+    <!-- §label-3§ -->
+    <div class="desc-card" data-section-id="label-3" data-editable="true">
+      <h3>🌧️ Precipitation</h3>
+      <p>Water falls back to Earth as rain, snow, sleet, or hail, replenishing rivers, lakes, and groundwater.</p>
+    </div>
+    <!-- §/label-3§ -->
+  </div>
+
+  <!-- Key Facts -->
+  <div class="facts-section">
+    <div class="section-label">Key Facts</div>
+    <div class="facts-grid">
+      <!-- §row-1§ -->
+      <div class="fact-card" data-section-id="row-1" data-editable="true">
+        ⚡ The water cycle is powered by solar energy and shaped by gravity.
+      </div>
+      <!-- §/row-1§ -->
+      <!-- §row-2§ -->
+      <div class="fact-card" data-section-id="row-2" data-editable="true">
+        🌊 97% of Earth's water is in the oceans, making them the primary source of evaporation.
+      </div>
+      <!-- §/row-2§ -->
+      <!-- §row-3§ -->
+      <div class="fact-card" data-section-id="row-3" data-editable="true">
+        🔄 The cycle repeats continuously — the same water has been cycling for billions of years.
+      </div>
+      <!-- §/row-3§ -->
+    </div>
+  </div>
+
+  <!-- Real-World Example -->
+  <div class="section-label" style="margin-top:18px">Real-World Example</div>
+  <!-- §row-4§ -->
+  <div class="example-panel" data-section-id="row-4" data-editable="true">
+    <div class="example-icon">🏞️</div>
+    <div class="example-text">
+      <h3>A Summer Lake Day</h3>
+      <p>On a hot summer day, water evaporates from a lake, forms clouds overhead, and returns as an afternoon rain shower.</p>
+    </div>
+  </div>
+  <!-- §/row-4§ -->
+</div>
+<footer>CosmicQ Artifact Engine · Job job_806edb48</footer>
+</body>
+</html>
