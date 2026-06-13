@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Labeled Diagram Of The Human Heart Biology</title>
+  <style>
+    :root {
+      --primary:      #4A90E2;
+      --node-bg:      #EBF4FF;
+      --node-border:  #4A90E2;
+      --bg:           #F5F8FF;
+      --title:        #1A2A4A;
+      --text:         #2C3E50;
+      --fact-bg:      #FFFBEA;
+      --fact-border:  #F5A623;
+      --badge-shadow: rgba(74,144,226,0.35);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; padding: 40px 20px 60px; line-height: 1.5;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+
+    /* Header */
+    .header { text-align: center; margin-bottom: 36px; }
+    .type-badge {
+      display: inline-block; background: var(--primary); color: #fff;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 5px 14px; border-radius: 100px; margin-bottom: 14px;
+    }
+    .header h1 {
+      font-size: clamp(22px, 5vw, 34px); font-weight: 800;
+      color: var(--title); line-height: 1.2; margin-bottom: 8px;
+    }
+    .subtitle { font-size: 13px; color: var(--text); opacity: 0.6; font-weight: 500; }
+
+    /* Diagram frame */
+    .diagram-section { display: flex; flex-direction: column; align-items: center; }
+    .diagram-frame {
+      position: relative; border-radius: 20px; overflow: visible;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+      max-width: 100%;
+    }
+    .diagram-img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 20px; display: block;
+    }
+    .diagram-placeholder {
+      width: 100%; height: 100%;
+      background: var(--node-bg); border: 2px dashed var(--node-border);
+      border-radius: 20px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px;
+    }
+    .placeholder-icon { font-size: 52px; opacity: .3; }
+    .diagram-placeholder p {
+      font-size: 16px; font-weight: 600; color: var(--title); opacity: .4;
+    }
+
+    /* Label pills */
+    .label-pill {
+      position: absolute;
+      background: var(--primary);
+      color: #fff;
+      padding: 5px 12px 5px 24px;
+      border-radius: 100px;
+      font-size: 12px; font-weight: 700;
+      white-space: nowrap;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+      cursor: default;
+      transition: transform .15s ease, box-shadow .15s ease;
+      max-width: 160px; white-space: normal; text-align: left;
+      z-index: 10;
+    }
+    .label-pill:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    .label-dot {
+      position: absolute; left: 8px; top: 50%;
+      transform: translateY(-50%);
+      width: 10px; height: 10px;
+      background: rgba(255,255,255,0.8); border-radius: 50%;
+    }
+    .label-pill p {
+      font-size: 12px; font-weight: 700; color: #fff; line-height: 1.3;
+    }
+
+    /* Image warning */
+    .img-warn {
+      margin-top: 10px; font-size: 12px; color: #e67e22;
+      text-align: center; max-width: 600px;
+    }
+
+    .footer { margin-top: 52px; text-align: center; font-size: 11px; color: var(--text); opacity: .3; display: flex; justify-content: center; gap: 8px; }
+
+    @media (max-width: 740px) {
+      .diagram-frame { width: 100% !important; height: auto !important; aspect-ratio: 16/9; }
+      .label-pill { font-size: 11px; padding: 4px 10px 4px 20px; }
+    }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <span class="type-badge">Labeled Diagram</span>
+      <h1>Labeled Diagram Of The Human Heart Biology</h1>
+      <p class="subtitle">Class 8</p>
+    </header>
+    <section class="diagram-section" aria-label="Labeled diagram">
+      <div class="diagram-frame" style="width:700px;height:467px;">
+        <div class="diagram-placeholder"><span class="placeholder-icon">🖼</span><p>Labeled Diagram Of The Human Heart Biology</p></div>
+        <!-- §label-1§ --><div class="label-pill" data-section-id="label-1" data-editable="true" style="left:74.0%;top:13.6%;"><span class="label-dot"></span><p>Labeled Diagram Of The Human Heart Biology</p></div><!-- §/label-1§ -->
+      </div>
+      <p class="img-warn">⚠ Image generation unavailable: Gemini image generation failed: [Errno 8] nodename nor servname provided, or not known</p>
+    </section>
+    <footer class="footer">
+      <span>CosmicQ Artifact Engine</span>
+      <span aria-hidden="true">·</span>
+      <span>Job job_fbbe26e4</span>
+    </footer>
+  </div>
+</body>
+</html>
